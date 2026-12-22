@@ -1,9 +1,35 @@
 {
   "type": "minecraft:simple_block",
   "to_place": {
-    "id": "fruitsdelight:blueberry_bush",
-    "properties": {
-      "age": "4"
-    }
+    "type": "minecraft:weighted",
+    "entries": [
+      {
+        "data": {
+          "id": "fruitsdelight:blueberry_bush",
+          "properties": {
+            "age": "1"
+          }
+        },
+        "weight": 1
+      },
+      {
+        "data": {
+          "id": "fruitsdelight:blueberry_bush",
+          "properties": {
+            "age": "2"
+          }
+        },
+        "weight": 3
+      },
+      {
+        "data": {
+          "id": "fruitsdelight:blueberry_bush",
+          "properties": {
+            "age": "3"
+          }
+        },
+        "weight": 1
+      }
+    ]
   }
 }
