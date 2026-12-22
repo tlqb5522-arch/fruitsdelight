@@ -11,6 +11,9 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.material.MapColor;
+import net.minecraft.world.level.material.PushReaction;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
 
@@ -27,7 +30,8 @@ public enum FDPineapple implements FruitPlant<FDPineapple> {
 	FDPineapple(int food, float sat, boolean fast) {
 		String name = name().toLowerCase(Locale.ROOT);
 		this.placementKey = ResourceKey.create(Registries.PLACED_FEATURE, FruitsDelight.loc(name));
-		plant = FDReg.block(name, BlockBehaviour.Properties.ofFullCopy(Blocks.WHEAT), PineappleBlock::new);
+		plant = FDReg.block(name, BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).noCollision().randomTicks().instabreak()
+				.sound(SoundType.CROP).pushReaction(PushReaction.POPPED), PineappleBlock::new);
 		wild = FDReg.block("wild_" + name, BlockBehaviour.Properties.ofFullCopy(Blocks.SHORT_GRASS), WildPineappleBlock::new);
 		FDReg.blockItem(wild);
 		fruit = FDReg.item(name, Item::new);
