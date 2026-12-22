@@ -1,0 +1,61 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "fruitsdelight:blueberry_bush",
+          "condition": {
+            "type": "minecraft:all_of",
+            "terms": [
+              "minecraft:tool/can_silk_touch",
+              {
+                "type": "minecraft:match_block",
+                "blocks": "fruitsdelight:blueberry_bush",
+                "state": {
+                  "age": {
+                    "max": "4",
+                    "min": "2"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "rolls": 1.0,
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      }
+    },
+    {
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "fruitsdelight:blueberry",
+          "condition": {
+            "type": "minecraft:match_block",
+            "blocks": "fruitsdelight:blueberry_bush",
+            "state": {
+              "age": "4"
+            }
+          },
+          "modifier": {
+            "type": "minecraft:apply_bonus",
+            "enchantment": "minecraft:fortune",
+            "formula": "minecraft:uniform_bonus_count",
+            "parameters": {
+              "bonusMultiplier": 1
+            }
+          }
+        }
+      ],
+      "rolls": 1.0,
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      }
+    }
+  ],
+  "random_sequence": "fruitsdelight:blocks/blueberry_bush"
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "fruitsdelight:hawberry_jello",
+    "fruitsdelight:hawberry_jello",
+    "fruitsdelight:hawberry_jello",
+    "fruitsdelight:hawberry_jello",
+    "fruitsdelight:hawberry_jello",
+    "fruitsdelight:hawberry_jello",
+    "fruitsdelight:hawberry_jello",
+    "fruitsdelight:hawberry_jello"
+  ],
+  "result": {
+    "id": "fruitsdelight:hawberry_jello_block"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "type": "farmersdelight:cooking",
+  "container": {
+    "id": "minecraft:glass_bottle"
+  },
+  "experience": 0.1,
+  "ingredients": [
+    "minecraft:chorus_fruit",
+    "minecraft:chorus_fruit",
+    "minecraft:sugar",
+    "fruitsdelight:lemon_slice"
+  ],
+  "result": {
+    "id": "fruitsdelight:chorus_jam"
+  }
+}

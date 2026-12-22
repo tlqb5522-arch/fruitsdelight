@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cross",
+  "textures": {
+    "cross": "fruitsdelight:block/pineapple_stage_3"
+  }
+}

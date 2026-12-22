@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:glass_bottle",
+    "#c:foods/fruits/kiwi",
+    "#c:foods/fruits/kiwi"
+  ],
+  "result": {
+    "id": "fruitsdelight:kiwi_juice"
+  }
+}

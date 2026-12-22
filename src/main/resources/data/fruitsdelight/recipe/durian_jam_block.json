@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "fruitsdelight:durian_jam",
+    "fruitsdelight:durian_jam",
+    "fruitsdelight:durian_jam",
+    "fruitsdelight:durian_jam",
+    "fruitsdelight:durian_jam",
+    "fruitsdelight:durian_jam",
+    "fruitsdelight:durian_jam",
+    "fruitsdelight:durian_jam"
+  ],
+  "result": {
+    "id": "fruitsdelight:durian_jam_block"
+  }
+}

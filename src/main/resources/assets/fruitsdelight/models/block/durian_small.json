@@ -1,0 +1,7 @@
+{
+  "parent": "fruitsdelight:block/durian_small_base",
+  "textures": {
+    "side": "fruitsdelight:block/durian_side_small",
+    "top": "fruitsdelight:block/durian_top_small"
+  }
+}

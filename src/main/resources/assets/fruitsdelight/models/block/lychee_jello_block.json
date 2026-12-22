@@ -1,0 +1,9 @@
+{
+  "parent": "fruitsdelight:block/tinted",
+  "textures": {
+    "all": {
+      "sprite": "fruitsdelight:block/jello",
+      "force_translucent": true
+    }
+  }
+}

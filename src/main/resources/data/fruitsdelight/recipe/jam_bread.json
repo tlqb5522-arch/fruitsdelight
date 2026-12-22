@@ -1,0 +1,11 @@
+{
+  "type": "fruitsdelight:jam_craft_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:bread",
+    "#fruitsdelight:jam"
+  ],
+  "result": {
+    "id": "fruitsdelight:jam_bread"
+  }
+}

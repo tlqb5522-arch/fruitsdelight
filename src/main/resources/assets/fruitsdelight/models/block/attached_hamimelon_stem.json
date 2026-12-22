@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/stem_fruit",
+  "textures": {
+    "stem": "fruitsdelight:block/hamimelon_stem",
+    "upperstem": "fruitsdelight:block/hamimelon_attached"
+  }
+}

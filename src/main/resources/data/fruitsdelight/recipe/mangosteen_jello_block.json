@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "fruitsdelight:mangosteen_jello",
+    "fruitsdelight:mangosteen_jello",
+    "fruitsdelight:mangosteen_jello",
+    "fruitsdelight:mangosteen_jello",
+    "fruitsdelight:mangosteen_jello",
+    "fruitsdelight:mangosteen_jello",
+    "fruitsdelight:mangosteen_jello",
+    "fruitsdelight:mangosteen_jello"
+  ],
+  "result": {
+    "id": "fruitsdelight:mangosteen_jello_block"
+  }
+}

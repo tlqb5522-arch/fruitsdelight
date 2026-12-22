@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "fruitsdelight:pear_jam",
+    "fruitsdelight:pear_jam",
+    "fruitsdelight:pear_jam",
+    "fruitsdelight:pear_jam",
+    "fruitsdelight:pear_jam",
+    "fruitsdelight:pear_jam",
+    "fruitsdelight:pear_jam",
+    "fruitsdelight:pear_jam"
+  ],
+  "result": {
+    "id": "fruitsdelight:pear_jam_block"
+  }
+}

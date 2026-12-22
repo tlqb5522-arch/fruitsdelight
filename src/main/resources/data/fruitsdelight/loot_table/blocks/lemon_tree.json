@@ -1,0 +1,73 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "fruitsdelight:lemon_tree",
+          "condition": {
+            "type": "minecraft:all_of",
+            "terms": [
+              "minecraft:tool/can_silk_touch",
+              {
+                "type": "minecraft:match_block",
+                "blocks": "fruitsdelight:lemon_tree",
+                "state": {
+                  "age": {
+                    "max": "4",
+                    "min": "2"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "rolls": 1.0,
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      }
+    },
+    {
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "fruitsdelight:lemon",
+          "condition": {
+            "type": "minecraft:match_block",
+            "blocks": "fruitsdelight:lemon_tree",
+            "state": {
+              "age": "4"
+            }
+          },
+          "modifier": {
+            "type": "minecraft:apply_bonus",
+            "enchantment": "minecraft:fortune",
+            "formula": "minecraft:uniform_bonus_count",
+            "parameters": {
+              "bonusMultiplier": 1
+            }
+          }
+        }
+      ],
+      "rolls": 1.0,
+      "condition": {
+        "type": "minecraft:all_of",
+        "terms": [
+          {
+            "type": "minecraft:survives_explosion"
+          },
+          {
+            "type": "minecraft:match_block",
+            "blocks": "fruitsdelight:lemon_tree",
+            "state": {
+              "half": "lower"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "random_sequence": "fruitsdelight:blocks/lemon_tree"
+}

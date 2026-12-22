@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "fruitsdelight:fig_jello",
+    "fruitsdelight:fig_jello",
+    "fruitsdelight:fig_jello",
+    "fruitsdelight:fig_jello",
+    "fruitsdelight:fig_jello",
+    "fruitsdelight:fig_jello",
+    "fruitsdelight:fig_jello",
+    "fruitsdelight:fig_jello"
+  ],
+  "result": {
+    "id": "fruitsdelight:fig_jello_block"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "fruitsdelight:cranberry_jam",
+    "fruitsdelight:cranberry_jam",
+    "fruitsdelight:cranberry_jam",
+    "fruitsdelight:cranberry_jam",
+    "fruitsdelight:cranberry_jam",
+    "fruitsdelight:cranberry_jam",
+    "fruitsdelight:cranberry_jam",
+    "fruitsdelight:cranberry_jam"
+  ],
+  "result": {
+    "id": "fruitsdelight:cranberry_jam_block"
+  }
+}

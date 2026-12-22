@@ -1,0 +1,18 @@
+{
+  "type": "farmersdelight:cooking",
+  "container": {
+    "id": "minecraft:glass_bottle"
+  },
+  "experience": 0.1,
+  "ingredients": [
+    "#c:foods/fruits/cranberry",
+    "#c:foods/fruits/cranberry",
+    "#c:foods/fruits/cranberry",
+    "#c:foods/fruits/cranberry",
+    "minecraft:sugar",
+    "fruitsdelight:lemon_slice"
+  ],
+  "result": {
+    "id": "fruitsdelight:cranberry_jam"
+  }
+}

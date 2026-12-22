@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "fruitsdelight:chorus_jello",
+    "fruitsdelight:chorus_jello",
+    "fruitsdelight:chorus_jello",
+    "fruitsdelight:chorus_jello",
+    "fruitsdelight:chorus_jello",
+    "fruitsdelight:chorus_jello",
+    "fruitsdelight:chorus_jello",
+    "fruitsdelight:chorus_jello"
+  ],
+  "result": {
+    "id": "fruitsdelight:chorus_jello_block"
+  }
+}

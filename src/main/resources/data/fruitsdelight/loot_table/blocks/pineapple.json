@@ -1,0 +1,34 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "entries": [
+        {
+          "type": "minecraft:alternatives",
+          "children": [
+            {
+              "type": "minecraft:item",
+              "name": "fruitsdelight:pineapple",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "fruitsdelight:pineapple",
+                "state": {
+                  "age": "4"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "fruitsdelight:pineapple_sapling",
+              "modifier": {
+                "type": "minecraft:explosion_decay"
+              }
+            }
+          ]
+        }
+      ],
+      "rolls": 1.0
+    }
+  ],
+  "random_sequence": "fruitsdelight:blocks/pineapple"
+}

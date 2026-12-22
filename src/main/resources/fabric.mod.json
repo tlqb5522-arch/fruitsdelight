@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "id": "fruitsdelight",
+  "version": "${version}",
+  "name": "Fruits Delight",
+  "description": "Thêm cây ăn quả, mứt, thạch và món tráng miệng cho Farmer's Delight. Bản port Fabric 26.3 không chính thức.",
+  "authors": ["lcy0x1 (tác giả gốc)", "Bao (port 26.3)"],
+  "contact": {
+    "sources": "https://github.com/Minecraft-LightLand/FruitsDelight"
+  },
+  "license": "LGPL-2.1",
+  "icon": "logo.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["dev.xkmc.fruitsdelight.init.FruitsDelight"],
+    "client": ["dev.xkmc.fruitsdelight.client.FruitsDelightClient"]
+  },
+  "mixins": ["fruitsdelight.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "~26.3",
+    "java": ">=25",
+    "fabric-api": "*",
+    "farmersdelight": "*"
+  }
+}

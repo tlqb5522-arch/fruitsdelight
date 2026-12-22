@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "fruitsdelight:persimmon_jam",
+    "fruitsdelight:persimmon_jam",
+    "fruitsdelight:persimmon_jam",
+    "fruitsdelight:persimmon_jam",
+    "fruitsdelight:persimmon_jam",
+    "fruitsdelight:persimmon_jam",
+    "fruitsdelight:persimmon_jam",
+    "fruitsdelight:persimmon_jam"
+  ],
+  "result": {
+    "id": "fruitsdelight:persimmon_jam_block"
+  }
+}

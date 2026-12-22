@@ -1,0 +1,11 @@
+{
+  "type": "fruitsdelight:jam_craft_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "fruitsdelight:hawberry_sheet",
+    "#fruitsdelight:jam"
+  ],
+  "result": {
+    "id": "fruitsdelight:hawberry_roll"
+  }
+}

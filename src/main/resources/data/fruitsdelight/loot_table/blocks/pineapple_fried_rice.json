@@ -1,0 +1,57 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "fruitsdelight:pineapple_fried_rice",
+          "condition": {
+            "type": "minecraft:all_of",
+            "terms": [
+              {
+                "type": "minecraft:survives_explosion"
+              },
+              {
+                "type": "minecraft:match_block",
+                "blocks": "fruitsdelight:pineapple_fried_rice",
+                "state": {
+                  "servings": "4"
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "rolls": 1.0
+    },
+    {
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:bowl"
+        }
+      ],
+      "rolls": 1.0,
+      "condition": {
+        "type": "minecraft:all_of",
+        "terms": [
+          {
+            "type": "minecraft:survives_explosion"
+          },
+          {
+            "type": "minecraft:inverted",
+            "term": {
+              "type": "minecraft:match_block",
+              "blocks": "fruitsdelight:pineapple_fried_rice",
+              "state": {
+                "servings": "4"
+              }
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "random_sequence": "fruitsdelight:blocks/pineapple_fried_rice"
+}

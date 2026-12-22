@@ -1,0 +1,148 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "fruitsdelight:hamimelon_seeds",
+          "modifier": [
+            {
+              "type": "minecraft:set_count",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "fruitsdelight:hamimelon_stem",
+                "state": {
+                  "age": "0"
+                }
+              },
+              "add": false,
+              "count": {
+                "type": "minecraft:binomial",
+                "n": 3.0,
+                "p": 0.06666667
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "fruitsdelight:hamimelon_stem",
+                "state": {
+                  "age": "1"
+                }
+              },
+              "add": false,
+              "count": {
+                "type": "minecraft:binomial",
+                "n": 3.0,
+                "p": 0.13333334
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "fruitsdelight:hamimelon_stem",
+                "state": {
+                  "age": "2"
+                }
+              },
+              "add": false,
+              "count": {
+                "type": "minecraft:binomial",
+                "n": 3.0,
+                "p": 0.2
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "fruitsdelight:hamimelon_stem",
+                "state": {
+                  "age": "3"
+                }
+              },
+              "add": false,
+              "count": {
+                "type": "minecraft:binomial",
+                "n": 3.0,
+                "p": 0.26666668
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "fruitsdelight:hamimelon_stem",
+                "state": {
+                  "age": "4"
+                }
+              },
+              "add": false,
+              "count": {
+                "type": "minecraft:binomial",
+                "n": 3.0,
+                "p": 0.33333334
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "fruitsdelight:hamimelon_stem",
+                "state": {
+                  "age": "5"
+                }
+              },
+              "add": false,
+              "count": {
+                "type": "minecraft:binomial",
+                "n": 3.0,
+                "p": 0.4
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "fruitsdelight:hamimelon_stem",
+                "state": {
+                  "age": "6"
+                }
+              },
+              "add": false,
+              "count": {
+                "type": "minecraft:binomial",
+                "n": 3.0,
+                "p": 0.46666667
+              }
+            },
+            {
+              "type": "minecraft:set_count",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "fruitsdelight:hamimelon_stem",
+                "state": {
+                  "age": "7"
+                }
+              },
+              "add": false,
+              "count": {
+                "type": "minecraft:binomial",
+                "n": 3.0,
+                "p": 0.53333336
+              }
+            }
+          ]
+        }
+      ],
+      "rolls": 1.0,
+      "modifier": {
+        "type": "minecraft:explosion_decay"
+      }
+    }
+  ],
+  "random_sequence": "fruitsdelight:blocks/hamimelon_stem"
+}

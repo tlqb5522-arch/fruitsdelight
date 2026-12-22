@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "fruitsdelight:chorus_jam",
+    "fruitsdelight:chorus_jam",
+    "fruitsdelight:chorus_jam",
+    "fruitsdelight:chorus_jam",
+    "fruitsdelight:chorus_jam",
+    "fruitsdelight:chorus_jam",
+    "fruitsdelight:chorus_jam",
+    "fruitsdelight:chorus_jam"
+  ],
+  "result": {
+    "id": "fruitsdelight:chorus_jam_block"
+  }
+}

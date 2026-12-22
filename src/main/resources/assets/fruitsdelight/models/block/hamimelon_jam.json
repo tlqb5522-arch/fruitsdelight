@@ -1,0 +1,9 @@
+{
+  "parent": "fruitsdelight:block/jam_bottle_block",
+  "textures": {
+    "body": "fruitsdelight:block/jam_bottle_body",
+    "cap_bottom": "fruitsdelight:block/jam_bottle_cap_bottom",
+    "cap_top": "fruitsdelight:block/jam_bottle_cap_top",
+    "content": "fruitsdelight:block/jam_content"
+  }
+}

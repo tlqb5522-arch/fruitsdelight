@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "fruitsdelight:hamimelon_jello",
+    "fruitsdelight:hamimelon_jello",
+    "fruitsdelight:hamimelon_jello",
+    "fruitsdelight:hamimelon_jello",
+    "fruitsdelight:hamimelon_jello",
+    "fruitsdelight:hamimelon_jello",
+    "fruitsdelight:hamimelon_jello",
+    "fruitsdelight:hamimelon_jello"
+  ],
+  "result": {
+    "id": "fruitsdelight:hamimelon_jello_block"
+  }
+}

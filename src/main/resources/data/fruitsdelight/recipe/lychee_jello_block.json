@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "fruitsdelight:lychee_jello",
+    "fruitsdelight:lychee_jello",
+    "fruitsdelight:lychee_jello",
+    "fruitsdelight:lychee_jello",
+    "fruitsdelight:lychee_jello",
+    "fruitsdelight:lychee_jello",
+    "fruitsdelight:lychee_jello",
+    "fruitsdelight:lychee_jello"
+  ],
+  "result": {
+    "id": "fruitsdelight:lychee_jello_block"
+  }
+}

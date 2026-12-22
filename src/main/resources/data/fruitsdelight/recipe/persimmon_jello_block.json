@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "fruitsdelight:persimmon_jello",
+    "fruitsdelight:persimmon_jello",
+    "fruitsdelight:persimmon_jello",
+    "fruitsdelight:persimmon_jello",
+    "fruitsdelight:persimmon_jello",
+    "fruitsdelight:persimmon_jello",
+    "fruitsdelight:persimmon_jello",
+    "fruitsdelight:persimmon_jello"
+  ],
+  "result": {
+    "id": "fruitsdelight:persimmon_jello_block"
+  }
+}

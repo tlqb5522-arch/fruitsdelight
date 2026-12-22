@@ -1,0 +1,19 @@
+{
+  "type": "farmersdelight:cooking",
+  "container": {
+    "id": "minecraft:bowl"
+  },
+  "experience": 0.1,
+  "ingredients": [
+    "#c:foods/raw_chicken",
+    "fruitsdelight:orange_slice",
+    "fruitsdelight:orange_slice",
+    "fruitsdelight:orange_slice",
+    "fruitsdelight:orange_slice",
+    "minecraft:sugar"
+  ],
+  "recipe_book_tab": "meals",
+  "result": {
+    "id": "fruitsdelight:orange_chicken"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:glass_bottle",
+    "fruitsdelight:hamimelon_slice",
+    "fruitsdelight:hamimelon_slice",
+    "fruitsdelight:hamimelon_slice",
+    "fruitsdelight:hamimelon_slice"
+  ],
+  "result": {
+    "id": "fruitsdelight:hamimelon_juice"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "type": "farmersdelight:cooking",
+  "container": {
+    "id": "minecraft:glass_bottle"
+  },
+  "experience": 0.1,
+  "ingredients": [
+    "#c:foods/fruits/hawberry",
+    "#c:foods/fruits/hawberry",
+    "#c:foods/fruits/hawberry",
+    "#c:foods/fruits/hawberry",
+    "minecraft:sugar",
+    "fruitsdelight:lemon_slice"
+  ],
+  "result": {
+    "id": "fruitsdelight:hawberry_jam"
+  }
+}

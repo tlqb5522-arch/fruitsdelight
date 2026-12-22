@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "fruitsdelight:blueberry_jam",
+    "fruitsdelight:blueberry_jam",
+    "fruitsdelight:blueberry_jam",
+    "fruitsdelight:blueberry_jam",
+    "fruitsdelight:blueberry_jam",
+    "fruitsdelight:blueberry_jam",
+    "fruitsdelight:blueberry_jam",
+    "fruitsdelight:blueberry_jam"
+  ],
+  "result": {
+    "id": "fruitsdelight:blueberry_jam_block"
+  }
+}

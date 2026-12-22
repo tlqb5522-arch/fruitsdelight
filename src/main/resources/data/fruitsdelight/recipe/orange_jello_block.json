@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "fruitsdelight:orange_jello",
+    "fruitsdelight:orange_jello",
+    "fruitsdelight:orange_jello",
+    "fruitsdelight:orange_jello",
+    "fruitsdelight:orange_jello",
+    "fruitsdelight:orange_jello",
+    "fruitsdelight:orange_jello",
+    "fruitsdelight:orange_jello"
+  ],
+  "result": {
+    "id": "fruitsdelight:orange_jello_block"
+  }
+}
