@@ -9,12 +9,6 @@
         "count": 4,
         "id": "fruitsdelight:lemon_slice"
       }
-    },
-    {
-      "item": {
-        "count": 1,
-        "id": "fruitsdelight:lemon_seeds"
-      }
     }
   ],
   "tool": "#c:tools/knife"

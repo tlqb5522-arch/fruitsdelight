@@ -1,7 +1,6 @@
 {
   "values": [
     "fruitsdelight:blueberry_bush",
-    "fruitsdelight:lemon_tree",
     "fruitsdelight:hamimelon",
     "fruitsdelight:hamimelon_stem",
     "fruitsdelight:attached_hamimelon_stem",
@@ -17,7 +16,6 @@
     "fruitsdelight:kiwi_crate",
     "fruitsdelight:fig_crate",
     "fruitsdelight:blueberry_crate",
-    "fruitsdelight:lemon_crate",
     "fruitsdelight:cranberry_crate",
     "fruitsdelight:pineapple_crate",
     "fruitsdelight:apple_crate"

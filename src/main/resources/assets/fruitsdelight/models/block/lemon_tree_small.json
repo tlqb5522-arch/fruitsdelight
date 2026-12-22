@@ -1,9 +1,0 @@
-{
-  "parent": "fruitsdelight:block/tall_bush_small",
-  "textures": {
-    "lower": "fruitsdelight:block/lemon_tree_lower",
-    "top": "fruitsdelight:block/lemon_tree_top",
-    "trunk": "fruitsdelight:block/lemon_tree_small_trunk",
-    "upper": "fruitsdelight:block/lemon_tree_upper"
-  }
-}

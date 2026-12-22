@@ -22,5 +22,9 @@
     "java": ">=25",
     "fabric-api": "*",
     "farmersdelight": "*"
+  },
+  "recommends": {
+    "culturaldelights": "*",
+    "muffins_thaidelight": "*"
   }
 }

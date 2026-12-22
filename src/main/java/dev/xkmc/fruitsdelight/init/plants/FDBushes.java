@@ -13,7 +13,6 @@ import java.util.Locale;
 
 public enum FDBushes implements FruitPlant<FDBushes> {
 	BLUEBERRY(2, 0.3f, true, FDBushType.BLOCK),
-	LEMON(4, 0.3f, false, FDBushType.TALL),
 	CRANBERRY(2, 0.3f, true, FDBushType.CROSS);
 
 	private final Block bush;

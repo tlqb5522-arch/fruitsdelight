@@ -47,6 +47,12 @@ public enum FDFruits implements FruitPlant<FDFruits> {
 				.orElse(Items.AIR);
 	}
 
+	/** Chanh vàng thuộc Cultural Delights: cây chanh và quả chanh của Cultural (thiếu mod thì trả về không khí). */
+	public static Item lemon() {
+		return BuiltInRegistries.ITEM.getOptional(Identifier.fromNamespaceAndPath("culturaldelights", "lemon"))
+				.orElse(Items.AIR);
+	}
+
 	public static void register() {
 	}
 

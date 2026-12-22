@@ -5,7 +5,7 @@
       "conditions": {
         "items": [
           {
-            "items": "fruitsdelight:lemon"
+            "items": "#c:foods/fruits/lemon"
           }
         ]
       },

@@ -1,5 +1,8 @@
 {
   "values": [
-    "fruitsdelight:lemon"
+    {
+      "id": "culturaldelights:lemon",
+      "required": false
+    }
   ]
 }

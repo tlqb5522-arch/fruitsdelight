@@ -40,7 +40,7 @@ public enum FruitType implements IFruitType {
 			new EffectFunc(MobEffects.SPEED, lv -> lv * 20),
 			new EffectFunc(FDEffects.SWEETENING, lv -> lv * 20)
 	)),
-	LEMON(2, 0xFFE47A, FDBushes.LEMON, List.of(
+	LEMON(2, 0xFFE47A, FDFruits::lemon, TagGen.fruitTag("lemon"), List.of(
 			new EffectFunc(MobEffects.HASTE, lv -> lv * 20),
 			new EffectFunc(FDEffects.REFRESHING, lv -> lv * 20)
 	)),
