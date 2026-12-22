@@ -9,7 +9,7 @@
     "sources": "https://github.com/Minecraft-LightLand/FruitsDelight"
   },
   "license": "LGPL-2.1",
-  "icon": "logo.png",
+  "icon": "assets/fruitsdelight/icon.png",
   "environment": "*",
   "entrypoints": {
     "main": ["dev.xkmc.fruitsdelight.init.FruitsDelight"],
