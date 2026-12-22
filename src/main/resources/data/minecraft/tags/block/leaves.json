@@ -3,7 +3,6 @@
     "fruitsdelight:pear_leaves",
     "fruitsdelight:hawberry_leaves",
     "fruitsdelight:lychee_leaves",
-    "fruitsdelight:mango_leaves",
     "fruitsdelight:persimmon_leaves",
     "fruitsdelight:peach_leaves",
     "fruitsdelight:orange_leaves",
@@ -11,7 +10,6 @@
     "fruitsdelight:mangosteen_leaves",
     "fruitsdelight:bayberry_leaves",
     "fruitsdelight:kiwi_leaves",
-    "fruitsdelight:fig_leaves",
-    "fruitsdelight:durian_leaves"
+    "fruitsdelight:fig_leaves"
   ]
 }

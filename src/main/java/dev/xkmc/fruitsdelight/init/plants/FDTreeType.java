@@ -1,7 +1,6 @@
 package dev.xkmc.fruitsdelight.init.plants;
 
 import dev.xkmc.fruitsdelight.content.block.BaseLeavesBlock;
-import dev.xkmc.fruitsdelight.content.block.DurianLeavesBlock;
 import dev.xkmc.fruitsdelight.content.block.PassableLeavesBlock;
 import dev.xkmc.fruitsdelight.content.block.PeachLeavesBlock;
 import dev.xkmc.fruitsdelight.init.FDReg;
@@ -16,7 +15,6 @@ public enum FDTreeType {
 	TALL(PassableLeavesBlock::new),
 	FANCY(PassableLeavesBlock::new),
 	PEACH(PeachLeavesBlock::new),
-	DURIAN(DurianLeavesBlock::new),
 	;
 
 	private final Function<BlockBehaviour.Properties, BaseLeavesBlock> block;

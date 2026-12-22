@@ -5,8 +5,8 @@
   },
   "experience": 0.1,
   "ingredients": [
-    "fruitsdelight:durian_flesh",
-    "fruitsdelight:durian_flesh",
+    "#c:foods/fruits/durian",
+    "#c:foods/fruits/durian",
     "minecraft:sugar",
     "fruitsdelight:lemon_slice"
   ],

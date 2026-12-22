@@ -2,8 +2,8 @@
   "type": "farmersdelight:cooking",
   "experience": 0.1,
   "ingredients": [
-    "fruitsdelight:durian_flesh",
-    "fruitsdelight:durian_flesh",
+    "#c:foods/fruits/durian",
+    "#c:foods/fruits/durian",
     "farmersdelight:pie_crust",
     "#c:eggs",
     "minecraft:sugar"

@@ -1,0 +1,22 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "muffins_thaidelight"
+      ]
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "P": "muffins_thaidelight:durian_peel"
+  },
+  "pattern": [
+    "PPP",
+    "P P"
+  ],
+  "result": {
+    "id": "fruitsdelight:durian_helmet"
+  }
+}

@@ -24,6 +24,7 @@ public class FDCrates {
 		}
 		for (var e : FDBushes.values()) add(e.name());
 		for (var e : FDPineapple.values()) add(e.name());
+		for (var e : dev.xkmc.fruitsdelight.init.plants.FDFruits.values()) add(e.name());
 		add("apple");
 	}
 

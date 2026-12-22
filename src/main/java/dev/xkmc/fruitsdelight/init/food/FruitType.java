@@ -1,6 +1,7 @@
 package dev.xkmc.fruitsdelight.init.food;
 
 import dev.xkmc.fruitsdelight.init.plants.*;
+import dev.xkmc.fruitsdelight.init.data.TagGen;
 import dev.xkmc.fruitsdelight.init.registrate.FDEffects;
 import dev.xkmc.fruitsdelight.init.registrate.FDItems;
 import net.minecraft.tags.TagKey;
@@ -24,7 +25,7 @@ public enum FruitType implements IFruitType {
 	MELON(4, 0xC83627, () -> Items.MELON_SLICE, List.of(new EffectFunc(MobEffects.REGENERATION, lv -> lv * 40))),
 	HAWBERRY(4, 0xBF1D1D, FDTrees.HAWBERRY, List.of(new EffectFunc(FDEffects.APPETIZING, lv -> lv * 20))),
 	LYCHEE(4, 0xFFF2FC, FDTrees.LYCHEE, List.of(new EffectFunc(MobEffects.STRENGTH, lv -> lv * 10, lv -> 2))),
-	MANGO(2, 0xFFB229, FDTrees.MANGO, List.of(
+	MANGO(2, 0xFFB229, FDFruits.MANGO, List.of(
 			new EffectFunc(MobEffects.STRENGTH, lv -> lv * 20, lv -> 2),
 			new EffectFunc(FDEffects.RAGE_AURA, lv -> lv * 20)
 	)),
@@ -50,7 +51,7 @@ public enum FruitType implements IFruitType {
 	BAYBERRY(4, 0x541135, FDTrees.BAYBERRY, List.of(new EffectFunc(FDEffects.LEAF_PIERCING, lv -> lv * 20))),
 	KIWI(2, 0x89D90D, FDTrees.KIWI, List.of(new EffectFunc(FDEffects.CYCLING, lv -> lv * 4))),
 	FIG(2, 0xE08517, FDTrees.FIG, List.of(new EffectFunc(FDEffects.DIGESTING, lv -> lv * 80))),
-	DURIAN(2, 0xEDD955, Durian::getSlice, List.of(
+	DURIAN(2, 0xEDD955, FDFruits::durianPulp, TagGen.fruitTag("durian"), List.of(
 			new EffectFunc(FDEffects.ALIENATING, lv -> lv * 40),
 			new EffectFunc(FDEffects.SUSPICIOUS_SMELL, lv -> lv * 80)
 	)),

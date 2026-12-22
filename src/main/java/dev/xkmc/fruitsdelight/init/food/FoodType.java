@@ -30,7 +30,6 @@ public enum FoodType {
 	ROLL(FoodClass.NONE, 3, 0.4f, 10, true, false),
 	COOKIE(FoodClass.NONE, 1, 0.3f, 5, true, false),
 	PLATE(FoodClass.PLATE, 9, 0.6f, 30, false, false),
-	DURIAN_FLESH(FoodClass.DURIAN_FLESH, 4, 0.3f, 0, false, false),
 	;
 
 	public final int food;

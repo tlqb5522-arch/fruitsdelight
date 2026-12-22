@@ -1,6 +1,5 @@
 package dev.xkmc.fruitsdelight.init.food;
 
-import dev.xkmc.fruitsdelight.content.item.DurianFleshItem;
 import dev.xkmc.fruitsdelight.content.item.FDBlockItem;
 import dev.xkmc.fruitsdelight.content.item.FDFoodItem;
 import net.minecraft.world.item.Item;
@@ -16,7 +15,6 @@ public enum FoodClass {
 	GLASS(true, (b, p, e) -> new FDFoodItem(p.stacksTo(16), e), () -> Items.GLASS_BOTTLE),
 	JAM(true, (b, p, e) -> new FDBlockItem(b, p.stacksTo(16), e), () -> Items.GLASS_BOTTLE),
 	BOWL(false, (b, p, e) -> new FDFoodItem(p.stacksTo(16), e), () -> Items.BOWL),
-	DURIAN_FLESH(false, (b, p, e) -> new DurianFleshItem(p, e), null),
 	PLATE(false, (b, p, e) -> new FDBlockItem(b, p.stacksTo(16), e), () -> Items.BOWL),
 	;
 

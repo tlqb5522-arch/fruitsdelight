@@ -75,12 +75,13 @@ public class FruitsDelight implements ModInitializer {
 		FDBushes.register();
 		FDMelons.register();
 		FDPineapple.register();
+		FDFruits.register();
+		Durian.register();
 		FDBlocks.register();
 		FDItems.register();
 		FDJuice.register();
 		FDFood.register();
 		FDMiscs.register();
-		FDReg.compost(FDFood.DURIAN_FLESH.item, 0.3f);
 
 		Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, TAB, FabricCreativeModeTab.builder()
 				.title(Component.translatable("itemGroup.fruitsdelight.fruits_delight"))
@@ -105,10 +106,7 @@ public class FruitsDelight implements ModInitializer {
 
 		LootTableEvents.MODIFY.register((key, builder, source, registries) -> {
 			if (!source.isBuiltin()) return;
-			if (key.equals(BuiltInLootTables.SNIFFER_DIGGING)) {
-				builder.withPool(LootPool.lootPool().add(LootItem.lootTableItem(FDTrees.DURIAN.getSapling()))
-						.when(LootItemRandomChanceCondition.randomChance(0.05f)));
-			} else if (CHESTS.contains(key)) {
+			if (CHESTS.contains(key)) {
 				List<Item> items = new ArrayList<>();
 				for (var tree : FDTrees.values()) items.add(tree.getSapling().asItem());
 				for (var bush : FDBushes.values()) items.add(bush.getFruit());

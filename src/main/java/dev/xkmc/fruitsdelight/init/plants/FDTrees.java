@@ -7,7 +7,6 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.util.random.WeightedList;
 import net.minecraft.world.food.FoodProperties;
-import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.Consumable;
@@ -30,7 +29,6 @@ public enum FDTrees implements FruitPlant<FDTrees> {
 	PEAR(() -> Blocks.BIRCH_LOG, FDTreeType.TALL, 3, 0.3f, false),
 	HAWBERRY(() -> Blocks.SPRUCE_LOG, FDTreeType.TALL, 2, 0.3f, true),
 	LYCHEE(() -> Blocks.JUNGLE_LOG, FDTreeType.TALL, 2, 0.3f, true),
-	MANGO(() -> Blocks.JUNGLE_LOG, FDTreeType.NORMAL, 3, 0.3f, false),
 	PERSIMMON(() -> Blocks.SPRUCE_LOG, FDTreeType.FANCY, 3, 0.3f, false),
 	PEACH(() -> Blocks.JUNGLE_LOG, FDTreeType.PEACH, 3, 0.3f, false),
 	ORANGE(() -> Blocks.OAK_LOG, FDTreeType.NORMAL, 3, 0.3f, false),
@@ -39,7 +37,6 @@ public enum FDTrees implements FruitPlant<FDTrees> {
 	BAYBERRY(() -> Blocks.SPRUCE_LOG, FDTreeType.TALL, 2, 0.3f, true),
 	KIWI(() -> Blocks.JUNGLE_LOG, FDTreeType.NORMAL, 3, 0.3f, true),
 	FIG(() -> Blocks.OAK_LOG, FDTreeType.NORMAL, 3, 0.3f, false),
-	DURIAN(() -> Blocks.JUNGLE_LOG, FDTreeType.DURIAN, Durian::buildItem),
 	;
 
 	private final BaseLeavesBlock leaves;
@@ -60,11 +57,7 @@ public enum FDTrees implements FruitPlant<FDTrees> {
 		sapling = FDReg.block(name + "_sapling", BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_SAPLING),
 				p -> new SaplingBlock(new TreeGrower(FruitsDelight.MODID + "_" + name,
 						WeightedList.of(configKey), WeightedList.of(), WeightedList.of(), configKey), p));
-		if (height == FDTreeType.DURIAN) {
-			FDReg.namedBlockItem("durian_sapling", sapling, BlockItem::new);
-		} else {
-			FDReg.blockItem(sapling);
-		}
+		FDReg.blockItem(sapling);
 		FDReg.block("potted_" + name + "_sapling", BlockBehaviour.Properties.of().instabreak().noOcclusion()
 				.pushReaction(PushReaction.POPPED), p -> new FlowerPotBlock(sapling, p));
 		FDReg.compost(getFruit(), 0.65f);

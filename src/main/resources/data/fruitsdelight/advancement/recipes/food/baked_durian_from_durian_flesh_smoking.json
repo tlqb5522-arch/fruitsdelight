@@ -5,7 +5,7 @@
       "conditions": {
         "items": [
           {
-            "items": "fruitsdelight:durian_flesh"
+            "items": "#c:foods/fruits/durian"
           }
         ]
       },
