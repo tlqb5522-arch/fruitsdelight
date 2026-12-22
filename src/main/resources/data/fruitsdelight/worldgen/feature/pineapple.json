@@ -1,4 +1,6 @@
 {
   "type": "minecraft:simple_block",
-  "to_place": "fruitsdelight:wild_pineapple"
+  "to_place": {
+    "id": "fruitsdelight:wild_pineapple"
+  }
 }
