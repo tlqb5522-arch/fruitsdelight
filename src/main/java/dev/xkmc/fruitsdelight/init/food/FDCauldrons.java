@@ -90,19 +90,6 @@ public final class FDCauldrons {
 			InteractionResult result = CauldronLogic.useByPlayer(state, level, pos, player, player.getItemInHand(hand));
 			return result != null ? result : InteractionResult.PASS;
 		});
-		DefaultDispenseItemBehavior behavior = new DefaultDispenseItemBehavior() {
-			@Override
-			protected ItemStack execute(BlockSource source, ItemStack stack) {
-				ServerLevel level = source.level();
-				BlockPos pos = source.pos().relative(source.state().getValue(DispenserBlock.FACING));
-				BlockState state = level.getBlockState(pos);
-				if (CauldronLogic.useStack(state, level, pos, stack)) return stack;
-				return super.execute(source, stack); // không phải vạc: nhả ra như thường
-			}
-		};
-		DispenserBlock.registerBehavior(FDFood.LEMON_SLICE.item, behavior);
-		for (FruitType type : FruitType.values()) {
-			DispenserBlock.registerBehavior(type.getJam(), behavior);
-		}
+		// 26.4: hành vi Máy phân phát chuyển sang dữ liệu (DataComponents.DISPENSE_BEHAVIOR), chưa làm lại; thả đồ vào vạc vẫn được.
 	}
 }

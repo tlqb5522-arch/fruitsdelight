@@ -39,7 +39,7 @@ public class ChorusEffect extends MobEffect {
 
 		for (int i = 0; i < 16; ++i) {
 			double d3 = target.getX() + (target.getRandom().nextDouble() - 0.5D) * 16.0D;
-			double d4 = Mth.clamp(target.getY() + (double) (target.getRandom().nextInt(16) - 8), level.getMinY(), level.getMinY() + ((ServerLevel) level).getLogicalHeight() - 1);
+			double d4 = Math.clamp(target.getY() + (double) (target.getRandom().nextInt(16) - 8), (double) level.getMinY(), (double) (level.getMinY() + ((ServerLevel) level).getLogicalHeight() - 1));
 			double d5 = target.getZ() + (target.getRandom().nextDouble() - 0.5D) * 16.0D;
 			if (target.isPassenger()) {
 				target.stopRiding();

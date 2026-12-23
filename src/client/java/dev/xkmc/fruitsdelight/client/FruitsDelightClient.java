@@ -25,7 +25,7 @@ public class FruitsDelightClient implements ClientModInitializer {
 
 	@Override
 	public void onInitializeClient() {
-		ItemTintSources.ID_MAPPER.put(FruitsDelight.loc("jam_layer"), JamLayerTint.MAP_CODEC);
+		net.minecraft.core.Registry.register(net.minecraft.client.core.registries.BuiltInClientRegistries.ITEM_TINT_SOURCE_TYPE, FruitsDelight.loc("jam_layer"), JamLayerTint.MAP_CODEC);
 
 		for (FruitType type : FruitType.values()) {
 			int i = type.ordinal();

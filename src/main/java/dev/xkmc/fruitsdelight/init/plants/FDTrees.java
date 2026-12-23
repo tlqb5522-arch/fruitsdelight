@@ -55,8 +55,7 @@ public enum FDTrees implements FruitPlant<FDTrees> {
 		fruit = items.apply(name);
 		leaves = height.buildLeave(name);
 		sapling = FDReg.block(name + "_sapling", BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_SAPLING),
-				p -> new SaplingBlock(new TreeGrower(FruitsDelight.MODID + "_" + name,
-						WeightedList.of(configKey), WeightedList.of(), WeightedList.of(), configKey), p));
+				p -> new SaplingBlock(new TreeGrower(WeightedList.of(configKey), WeightedList.of(), WeightedList.of(), configKey), p));
 		FDReg.blockItem(sapling);
 		FDReg.block("potted_" + name + "_sapling", BlockBehaviour.Properties.of().instabreak().noOcclusion()
 				.pushReaction(PushReaction.POPPED), p -> new FlowerPotBlock(sapling, p));

@@ -30,7 +30,7 @@ public class FDCrates {
 
 	private static void add(String str) {
 		var block = FDReg.block(str.toLowerCase(Locale.ROOT) + "_crate", BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS)
-				.strength(2.0F, 3.0F).sound(SoundType.WOOD), Block::new);
+				.strength(2.0F, 3.0F).sound(net.minecraft.world.level.block.sounds.BlockSoundSets.WOOD), Block::new);
 		FDReg.blockItem(block);
 		CRATES.add(block);
 	}

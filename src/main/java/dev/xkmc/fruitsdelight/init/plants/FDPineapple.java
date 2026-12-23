@@ -31,7 +31,7 @@ public enum FDPineapple implements FruitPlant<FDPineapple> {
 		String name = name().toLowerCase(Locale.ROOT);
 		this.placementKey = ResourceKey.create(Registries.PLACED_FEATURE, FruitsDelight.loc(name));
 		plant = FDReg.block(name, BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).noCollision().randomTicks().instabreak()
-				.sound(SoundType.CROP).pushReaction(PushReaction.POPPED), PineappleBlock::new);
+				.sound(net.minecraft.world.level.block.sounds.BlockSoundSets.CROP).pushReaction(PushReaction.POPPED), PineappleBlock::new);
 		wild = FDReg.block("wild_" + name, BlockBehaviour.Properties.ofFullCopy(Blocks.SHORT_GRASS), WildPineappleBlock::new);
 		FDReg.blockItem(wild);
 		fruit = FDReg.item(name, Item::new);

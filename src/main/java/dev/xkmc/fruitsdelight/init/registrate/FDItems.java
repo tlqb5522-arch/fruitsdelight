@@ -49,7 +49,7 @@ public class FDItems {
 			String name = fruit.name().toLowerCase(Locale.ROOT);
 			FoodType food = FoodType.JAM;
 			var block = FDReg.block(name + "_jam", BlockBehaviour.Properties.of().strength(0.3F)
-					.sound(SoundType.GLASS).noOcclusion(), p -> new JamBottleBlock(p, fruit));
+					.sound(net.minecraft.world.level.block.sounds.BlockSoundSets.GLASS).noOcclusion(), p -> new JamBottleBlock(p, fruit));
 			JAM_BOTTLE[j] = block;
 			JAM[j] = FDReg.item(name + "_jam", new Item.Properties().useBlockDescriptionPrefix(),
 					p -> food.build(p, new RecordFood(fruit, food), block), true);

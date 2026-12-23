@@ -65,7 +65,7 @@ public abstract class BaseCakeBlock extends Block {
 					eat(player);
 					level.gameEvent(player, GameEvent.EAT, pos);
 				}
-				level.playSound(null, pos, SoundEvents.WOOD_BREAK, SoundSource.PLAYERS, 0.8F, 0.8F);
+				level.playSound(null, pos, SoundEvents.WOOD.breakSound().orElseThrow().value(), SoundSource.PLAYERS, 0.8F, 0.8F);
 				level.destroyBlock(pos, true);
 			}
 			return InteractionResult.SUCCESS;

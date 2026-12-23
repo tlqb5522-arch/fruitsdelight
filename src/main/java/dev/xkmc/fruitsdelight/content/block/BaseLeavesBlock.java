@@ -27,7 +27,7 @@ import java.util.function.Predicate;
 public abstract class BaseLeavesBlock extends LeavesBlock {
 
 	public BaseLeavesBlock(Properties props) {
-		super(net.minecraft.world.level.block.sounds.AmbientLeavesBlockSoundPlayer.noAmbientSound(), props);
+		super(java.util.Optional.empty(), props);
 	}
 
 	protected boolean canPassThrough(@Nullable Entity e) {

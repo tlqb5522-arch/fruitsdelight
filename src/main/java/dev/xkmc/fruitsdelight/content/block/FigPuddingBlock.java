@@ -68,7 +68,7 @@ public class FigPuddingBlock extends BaseCakeBlock {
 			if (i > 0) {
 				level.setBlockAndUpdate(pos, state.setValue(bite, i - 1));
 			} else {
-				level.playSound(null, pos, SoundEvents.WOOD_BREAK, SoundSource.PLAYERS, 0.8F, 0.8F);
+				level.playSound(null, pos, SoundEvents.WOOD.breakSound().orElseThrow().value(), SoundSource.PLAYERS, 0.8F, 0.8F);
 				level.destroyBlock(pos, true);
 			}
 			popResource(level, pos, FDFood.FIG_PUDDING_SLICE.item.getDefaultInstance());
