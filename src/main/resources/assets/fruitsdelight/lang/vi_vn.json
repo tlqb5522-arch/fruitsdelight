@@ -349,5 +349,8 @@
   "block.fruitsdelight.durian_jam_cauldron": "Vạc mứt sầu riêng",
   "block.fruitsdelight.durian_jello_cauldron": "Vạc thạch sầu riêng",
   "block.fruitsdelight.lemonade_cauldron": "Vạc nước chanh",
-  "fruitsdelight.tooltip.lemonade_cauldron": "Bấm vào Vạc nước đầy để pha nước chanh: nấu quả trong đó (có lửa bên dưới) thành nước quả, đủ đậm thì thêm Đường thành mứt"
+  "fruitsdelight.tooltip.lemonade_cauldron": "Bấm vào Vạc nước đầy để pha nước chanh (múc bằng Chai thủy tinh). Đun vạc nước chanh (có lửa bên dưới) và cho quả vào thành nước quả, đủ đậm thì thêm Đường thành mứt",
+  "fruitsdelight.jei.cauldron": "Vạc",
+  "fruitsdelight.jei.cauldron.from": "Vào: %s",
+  "fruitsdelight.jei.cauldron.to": "→ %s"
 }

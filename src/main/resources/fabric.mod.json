@@ -13,7 +13,8 @@
   "environment": "*",
   "entrypoints": {
     "main": ["dev.xkmc.fruitsdelight.init.FruitsDelight"],
-    "client": ["dev.xkmc.fruitsdelight.client.FruitsDelightClient"]
+    "client": ["dev.xkmc.fruitsdelight.client.FruitsDelightClient"],
+    "jei_mod_plugin": ["dev.xkmc.fruitsdelight.compat.jei.FDJeiPlugin"]
   },
   "mixins": ["fruitsdelight.mixins.json"],
   "depends": {

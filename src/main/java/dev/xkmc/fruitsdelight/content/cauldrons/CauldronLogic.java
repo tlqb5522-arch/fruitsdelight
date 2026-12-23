@@ -2,6 +2,7 @@ package dev.xkmc.fruitsdelight.content.cauldrons;
 
 import dev.xkmc.fruitsdelight.init.food.FDCauldrons;
 import dev.xkmc.fruitsdelight.init.food.FDFood;
+import dev.xkmc.fruitsdelight.init.food.FDJuice;
 import dev.xkmc.fruitsdelight.init.food.FruitType;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
@@ -27,7 +28,7 @@ import org.jspecify.annotations.Nullable;
 /**
  * Công thức vạc (cách nấu số lượng lớn, thay cho nồi nấu):
  * <ol>
- *   <li>Vạc nước đầy + Lát chanh vàng → vạc nước chanh.</li>
+ *   <li>Vạc nước đầy + Lát chanh vàng → vạc nước chanh (múc bằng Chai thủy tinh ra Nước chanh, 3 chai).</li>
  *   <li>Vạc nước đầy + Mứt → vạc nước quả (độ đậm 4).</li>
  *   <li>Vạc nước chanh + quả (có lửa bên dưới) → vạc nước quả; thêm quả / mứt cùng loại tới độ đậm 12.</li>
  *   <li>Vạc nước quả đậm 12 + Đường (có lửa) → vạc mứt (3 phần).</li>
@@ -91,8 +92,12 @@ public final class CauldronLogic {
 			return null;
 		}
 		if (state.getBlock() == FDCauldrons.LEMONADE) {
+			int lv = state.getValue(JamCauldronBlock.LEVEL);
+			if (item == Items.GLASS_BOTTLE) {
+				return take(lv == 1 ? Blocks.CAULDRON.defaultBlockState() : state.setValue(JamCauldronBlock.LEVEL, lv - 1), FDJuice.LEMON_JUICE.item);
+			}
 			FruitType type = fruitOf(stack);
-			if (type == null || !heat) return null;
+			if (type == null || !heat || lv != 3) return null;
 			return add(FDCauldrons.fruit(type).defaultBlockState().setValue(FruitCauldronBlock.LEVEL, step(type)));
 		}
 		if (state.getBlock() instanceof FruitCauldronBlock block) {

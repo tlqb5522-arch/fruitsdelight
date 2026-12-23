@@ -33,6 +33,9 @@ dependencies {
 
     // Farmer's Delight Refabricated: đặt jar 26.3 vào libs
     implementation files("libs/FarmersDelight-${project.fdrf_version}.jar")
+
+    // JEI (chỉ để biên dịch bảng công thức vạc): chép jar JEI 26.3 vào libs
+    compileOnly fileTree(dir: "libs", include: "jei-*.jar")
 }
 
 processResources {

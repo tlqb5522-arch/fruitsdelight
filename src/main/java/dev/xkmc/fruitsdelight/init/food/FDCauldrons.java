@@ -4,6 +4,7 @@ import dev.xkmc.fruitsdelight.content.cauldrons.CauldronLogic;
 import dev.xkmc.fruitsdelight.content.cauldrons.FDCauldronBlock;
 import dev.xkmc.fruitsdelight.content.cauldrons.FruitCauldronBlock;
 import dev.xkmc.fruitsdelight.content.cauldrons.JamCauldronBlock;
+import dev.xkmc.fruitsdelight.content.cauldrons.LemonadeCauldronBlock;
 import dev.xkmc.fruitsdelight.init.FDReg;
 import net.fabricmc.fabric.api.event.player.UseBlockCallback;
 import net.minecraft.core.BlockPos;
@@ -21,7 +22,7 @@ import java.util.Locale;
 
 /** Vạc nước chanh / nước quả / mứt / thạch (khối không có vật phẩm riêng, phá ra Vạc). */
 public final class FDCauldrons {
-	public static FDCauldronBlock LEMONADE;
+	public static LemonadeCauldronBlock LEMONADE;
 	private static FruitCauldronBlock[] FRUIT;
 	private static JamCauldronBlock[] JAM;
 	private static JamCauldronBlock[] JELLO;
@@ -46,7 +47,7 @@ public final class FDCauldrons {
 	}
 
 	public static void register() {
-		LEMONADE = FDReg.block("lemonade_cauldron", props(), FDCauldronBlock::new);
+		LEMONADE = FDReg.block("lemonade_cauldron", props(), LemonadeCauldronBlock::new);
 		int size = FruitType.values().length;
 		FRUIT = new FruitCauldronBlock[size];
 		JAM = new JamCauldronBlock[size];

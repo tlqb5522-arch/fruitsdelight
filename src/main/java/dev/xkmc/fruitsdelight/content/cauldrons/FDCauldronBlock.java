@@ -1,11 +1,7 @@
 package dev.xkmc.fruitsdelight.content.cauldrons;
 
-import dev.xkmc.fruitsdelight.init.food.FDCauldrons;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.cauldron.CauldronInteraction;
-import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.sounds.SoundEvents;
-import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -59,22 +55,13 @@ public class FDCauldronBlock extends AbstractCauldronBlock {
 		if (!level.isClientSide() && entity instanceof ItemEntity item && item.getY() < pos.getY() + getContentHeight(state)) {
 			CauldronLogic.useByItemEntity(state, level, pos, item);
 		}
+		Boil.scald(level, pos, entity, getContentHeight(state));
 	}
 
 	@Override
 	public void animateTick(BlockState state, Level level, BlockPos pos, RandomSource random) {
-		if (!CauldronLogic.heated(level, pos)) {
-			return;
-		}
-		if (random.nextFloat() < 0.5F) {
-			level.addParticle(ParticleTypes.BUBBLE_POP, pos.getX() + 0.5 + (random.nextDouble() * 0.6 - 0.3),
-					pos.getY() + 0.95, pos.getZ() + 0.5 + (random.nextDouble() * 0.6 - 0.3), 0, 0, 0);
-		}
-		if (random.nextInt(10) == 0) {
-			boolean thick = this != FDCauldrons.LEMONADE && !(this instanceof FruitCauldronBlock);
-			level.playLocalSound(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5,
-					thick ? SoundEvents.LAVA_POP : SoundEvents.BUBBLE_COLUMN_UPWARDS_AMBIENT, SoundSource.BLOCKS,
-					0.4F, random.nextFloat() * 0.2F + 0.9F, false);
+		if (CauldronLogic.heated(level, pos)) {
+			Boil.animate(level, pos, random, getContentHeight(state), this instanceof JamCauldronBlock);
 		}
 	}
 }

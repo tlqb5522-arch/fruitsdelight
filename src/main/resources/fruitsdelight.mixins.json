@@ -8,9 +8,11 @@
     "BlockStateBaseMixin",
     "FoodDataMixin",
     "LivingEntityMixin",
-    "PlayerMixin"
+    "PlayerMixin",
+    "LayeredCauldronBlockMixin"
   ],
   "client": [
+    "BlockBoilMixin"
   ],
   "injectors": {
     "defaultRequire": 1

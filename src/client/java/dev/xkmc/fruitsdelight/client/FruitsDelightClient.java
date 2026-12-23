@@ -33,7 +33,7 @@ public class FruitsDelightClient implements ClientModInitializer {
 			BlockColorRegistry.register(tint, FDBlocks.JAM[i], FDBlocks.JELLO[i], FDItems.JAM_BOTTLE[i]);
 		}
 		// Vạc: nước chanh vàng nhạt, nước quả đậm dần theo độ đậm, mứt / thạch màu quả.
-		int lemonade = CauldronTint.mix(0xFFFFFFFF, FruitType.LEMON.color, 0.3F);
+		int lemonade = CauldronTint.mix(0xFFFFFFFF, FruitType.LEMON.color, 0.75F);
 		BlockColorRegistry.register(List.of(BlockTintSources.constant(lemonade)), dev.xkmc.fruitsdelight.init.food.FDCauldrons.LEMONADE);
 		for (FruitType type : FruitType.values()) {
 			BlockColorRegistry.register(List.of(new CauldronTint(lemonade, type.color)), dev.xkmc.fruitsdelight.init.food.FDCauldrons.fruit(type));

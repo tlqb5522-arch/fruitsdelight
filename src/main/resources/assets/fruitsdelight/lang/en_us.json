@@ -312,7 +312,7 @@
   "fruitsdelight.configuration.section.fruitsdelight.server.toml": "Fruits Delight Server Configuration",
   "fruitsdelight.configuration.section.fruitsdelight.server.toml.title": "Fruits Delight Server Configuration",
   "fruitsdelight.configuration.title": "Fruits Delight Configuration",
-  "fruitsdelight.jei.cauldron": "Click Cauldron",
+  "fruitsdelight.jei.cauldron": "Cauldron",
   "fruitsdelight.jei.cauldron_heat": "Click Heated Cauldron",
   "fruitsdelight.title": "Fruits Delight",
   "fruitsdelight.tooltip.allow_jam": "Gain effects from jam ingredients",
@@ -413,5 +413,7 @@
   "item.fruitsdelight.pineapple_slice": "Pineapple Slice",
   "item.fruitsdelight.sweetberry_jello": "Sweetberry Jello",
   "itemGroup.fruitsdelight.fruits_delight": "Fruits Delight",
-  "fruitsdelight.tooltip.lemonade_cauldron": "Use on a full Water Cauldron to make lemonade: cook fruit in it (heat below) into juice, then add Sugar when full to make jam"
+  "fruitsdelight.tooltip.lemonade_cauldron": "Use on a full Water Cauldron to make lemonade (scoop with a Glass Bottle). Heat it and add fruit to make juice, then add Sugar when full to make jam",
+  "fruitsdelight.jei.cauldron.from": "Into: %s",
+  "fruitsdelight.jei.cauldron.to": "→ %s"
 }
