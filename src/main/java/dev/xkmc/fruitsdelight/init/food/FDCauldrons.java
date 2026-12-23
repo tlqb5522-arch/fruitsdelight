@@ -46,8 +46,27 @@ public final class FDCauldrons {
 		return BlockBehaviour.Properties.ofFullCopy(Blocks.WATER_CAULDRON);
 	}
 
+	/** Vật phẩm chỉ để hiện vạc trong JEI (không đặt được, không có trong tab sáng tạo). */
+	public static final java.util.Map<net.minecraft.world.level.block.Block, net.minecraft.world.item.Item> DISPLAY = new java.util.LinkedHashMap<>();
+
+	public static net.minecraft.world.item.Item display(net.minecraft.world.level.block.Block block) {
+		return DISPLAY.get(block);
+	}
+
+	private static <T extends net.minecraft.world.level.block.Block> T withDisplay(String name, T block) {
+		DISPLAY.put(block, FDReg.item(name, new net.minecraft.world.item.Item.Properties().useBlockDescriptionPrefix().stacksTo(1),
+				net.minecraft.world.item.Item::new, false));
+		return block;
+	}
+
+	/** Vạc nước đầy (của game) để hiện trong JEI. */
+	public static net.minecraft.world.item.Item WATER_DISPLAY;
+
 	public static void register() {
-		LEMONADE = FDReg.block("lemonade_cauldron", props(), LemonadeCauldronBlock::new);
+		WATER_DISPLAY = FDReg.item("water_cauldron_display", new net.minecraft.world.item.Item.Properties().useBlockDescriptionPrefix().stacksTo(1),
+				net.minecraft.world.item.Item::new, false);
+		DISPLAY.put(Blocks.WATER_CAULDRON, WATER_DISPLAY);
+		LEMONADE = withDisplay("lemonade_cauldron", FDReg.block("lemonade_cauldron", props(), LemonadeCauldronBlock::new));
 		int size = FruitType.values().length;
 		FRUIT = new FruitCauldronBlock[size];
 		JAM = new JamCauldronBlock[size];
@@ -55,9 +74,9 @@ public final class FDCauldrons {
 		for (FruitType type : FruitType.values()) {
 			String name = type.name().toLowerCase(Locale.ROOT);
 			int i = type.ordinal();
-			FRUIT[i] = FDReg.block(name + "_cauldron", props(), p -> new FruitCauldronBlock(p, type));
-			JAM[i] = FDReg.block(name + "_jam_cauldron", props(), p -> new JamCauldronBlock(p, type, false));
-			JELLO[i] = FDReg.block(name + "_jello_cauldron", props(), p -> new JamCauldronBlock(p, type, true));
+			FRUIT[i] = withDisplay(name + "_cauldron", FDReg.block(name + "_cauldron", props(), p -> new FruitCauldronBlock(p, type)));
+			JAM[i] = withDisplay(name + "_jam_cauldron", FDReg.block(name + "_jam_cauldron", props(), p -> new JamCauldronBlock(p, type, false)));
+			JELLO[i] = withDisplay(name + "_jello_cauldron", FDReg.block(name + "_jello_cauldron", props(), p -> new JamCauldronBlock(p, type, true)));
 		}
 	}
 

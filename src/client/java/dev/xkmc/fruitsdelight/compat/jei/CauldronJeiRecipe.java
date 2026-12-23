@@ -1,12 +1,12 @@
 package dev.xkmc.fruitsdelight.compat.jei;
 
-import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.crafting.Ingredient;
 import org.jspecify.annotations.Nullable;
 
+import java.util.List;
+
 /**
- * Một bước nấu trong vạc để hiện trong JEI: vạc trước → (đồ cho vào × count, có lửa?) → vạc sau (+ đồ múc ra).
+ * Một bước nấu trong vạc để hiện trong JEI: vạc trước + đồ cho vào (kèm số lượng, có cần đun) → vạc sau (+ đồ múc ra).
  */
-public record CauldronJeiRecipe(Component from, Ingredient input, int count, boolean heat, Component to, @Nullable ItemStack output) {
+public record CauldronJeiRecipe(ItemStack from, List<ItemStack> inputs, boolean heat, ItemStack to, @Nullable ItemStack output) {
 }

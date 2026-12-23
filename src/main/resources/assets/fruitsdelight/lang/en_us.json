@@ -414,6 +414,6 @@
   "item.fruitsdelight.sweetberry_jello": "Sweetberry Jello",
   "itemGroup.fruitsdelight.fruits_delight": "Fruits Delight",
   "fruitsdelight.tooltip.lemonade_cauldron": "Use on a full Water Cauldron to make lemonade (scoop with a Glass Bottle). Heat it and add fruit to make juice, then add Sugar when full to make jam",
-  "fruitsdelight.jei.cauldron.from": "Into: %s",
-  "fruitsdelight.jei.cauldron.to": "→ %s"
+  "fruitsdelight.jei.cauldron.heat": "Needs heat",
+  "block.fruitsdelight.water_cauldron_display": "Full Water Cauldron"
 }

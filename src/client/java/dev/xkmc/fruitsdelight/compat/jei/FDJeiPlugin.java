@@ -9,7 +9,6 @@ import mezz.jei.api.IModPlugin;
 import mezz.jei.api.registration.IRecipeCatalystRegistration;
 import mezz.jei.api.registration.IRecipeCategoryRegistration;
 import mezz.jei.api.registration.IRecipeRegistration;
-import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -38,35 +37,51 @@ public class FDJeiPlugin implements IModPlugin {
 		registration.addCraftingStation(CauldronCategory.TYPE, Items.CAULDRON);
 	}
 
-	private static Component name(Block block) {
-		return Component.translatable(block.getDescriptionId());
+	private static ItemStack show(Block block) {
+		var item = FDCauldrons.display(block);
+		return item != null ? new ItemStack(item) : new ItemStack(Items.CAULDRON);
+	}
+
+	private static List<ItemStack> stacks(Ingredient ingredient, int count) {
+		return ingredient.items().map(h -> new ItemStack(h.value(), count)).toList();
+	}
+
+	private static List<ItemStack> stacks(net.minecraft.world.level.ItemLike item, int count) {
+		return List.of(new ItemStack(item, count));
 	}
 
 	@Override
 	public void registerRecipes(IRecipeRegistration registration) {
 		List<CauldronJeiRecipe> list = new ArrayList<>();
-		Component water = name(Blocks.WATER_CAULDRON);
-		Component lemonade = name(FDCauldrons.LEMONADE);
-		Component empty = name(Blocks.CAULDRON);
-		list.add(new CauldronJeiRecipe(water, Ingredient.of(FDFood.LEMON_SLICE.item), 1, false, lemonade, null));
-		list.add(new CauldronJeiRecipe(lemonade, Ingredient.of(Items.GLASS_BOTTLE), 3, false, empty, new ItemStack(FDJuice.LEMON_JUICE.item, 3)));
+		ItemStack water = show(Blocks.WATER_CAULDRON);
+		ItemStack lemonade = show(FDCauldrons.LEMONADE);
+		ItemStack empty = new ItemStack(Items.CAULDRON);
+		list.add(new CauldronJeiRecipe(water, stacks(FDFood.LEMON_SLICE.item, 1), false, lemonade, null));
+		list.add(new CauldronJeiRecipe(lemonade, stacks(Items.GLASS_BOTTLE, 3), false, empty, new ItemStack(FDJuice.LEMON_JUICE.item, 3)));
 		for (FruitType type : FruitType.values()) {
-			Component fruit = name(FDCauldrons.fruit(type));
-			Component jam = name(FDCauldrons.jam(type));
-			Component jello = name(FDCauldrons.jello(type));
+			ItemStack fruit = show(FDCauldrons.fruit(type));
+			ItemStack jam = show(FDCauldrons.jam(type));
+			ItemStack jello = show(FDCauldrons.jello(type));
 			try {
-				Ingredient fruits = type.getFruitTag();
 				int step = Math.max(1, 4 / type.jamCost);
-				list.add(new CauldronJeiRecipe(lemonade, fruits, 12 / step, true, fruit, null));
+				List<ItemStack> fruits = stacks(type.getFruitTag(), 12 / step);
+				if (!fruits.isEmpty()) list.add(new CauldronJeiRecipe(lemonade, fruits, true, fruit, null));
 			} catch (RuntimeException ignored) {
 				// quả của mod chưa cài
 			}
-			list.add(new CauldronJeiRecipe(water, Ingredient.of(type.getJam()), 3, false, fruit, null));
-			list.add(new CauldronJeiRecipe(fruit, Ingredient.of(Items.SUGAR), 1, true, jam, null));
-			list.add(new CauldronJeiRecipe(jam, Ingredient.of(Items.GLASS_BOTTLE), 3, false, empty, new ItemStack(type.getJam(), 3)));
-			list.add(new CauldronJeiRecipe(jam, Ingredient.of(Items.SLIME_BALL), 1, true, jello, null));
-			list.add(new CauldronJeiRecipe(jello, Ingredient.of(Items.BOWL), 3, false, empty, new ItemStack(type.getJello(), 3)));
+			list.add(new CauldronJeiRecipe(water, stacks(type.getJam(), 3), false, fruit, null));
+			list.add(new CauldronJeiRecipe(fruit, stacks(Items.SUGAR, 1), true, jam, null));
+			list.add(new CauldronJeiRecipe(jam, stacks(Items.GLASS_BOTTLE, 3), false, empty, new ItemStack(type.getJam(), 3)));
+			list.add(new CauldronJeiRecipe(jam, stacks(Items.SLIME_BALL, 1), true, jello, null));
+			list.add(new CauldronJeiRecipe(jello, stacks(Items.BOWL, 3), false, empty, new ItemStack(type.getJello(), 3)));
 		}
 		registration.addRecipes(CauldronCategory.TYPE, list);
+	}
+
+	@Override
+	public void onRuntimeAvailable(mezz.jei.api.runtime.IJeiRuntime runtime) {
+		// Vạc chỉ để hiện trong bảng công thức: ẩn khỏi danh sách vật phẩm của JEI.
+		runtime.getIngredientManager().removeIngredientsAtRuntime(mezz.jei.api.constants.VanillaTypes.ITEM_STACK,
+				FDCauldrons.DISPLAY.values().stream().map(ItemStack::new).toList());
 	}
 }
