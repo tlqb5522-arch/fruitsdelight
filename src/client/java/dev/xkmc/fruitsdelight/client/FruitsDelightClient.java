@@ -32,6 +32,14 @@ public class FruitsDelightClient implements ClientModInitializer {
 			var tint = List.of(BlockTintSources.constant(type.color));
 			BlockColorRegistry.register(tint, FDBlocks.JAM[i], FDBlocks.JELLO[i], FDItems.JAM_BOTTLE[i]);
 		}
+		// Vạc: nước chanh vàng nhạt, nước quả đậm dần theo độ đậm, mứt / thạch màu quả.
+		int lemonade = CauldronTint.mix(0xFFFFFFFF, FruitType.LEMON.color, 0.3F);
+		BlockColorRegistry.register(List.of(BlockTintSources.constant(lemonade)), dev.xkmc.fruitsdelight.init.food.FDCauldrons.LEMONADE);
+		for (FruitType type : FruitType.values()) {
+			BlockColorRegistry.register(List.of(new CauldronTint(lemonade, type.color)), dev.xkmc.fruitsdelight.init.food.FDCauldrons.fruit(type));
+			BlockColorRegistry.register(List.of(BlockTintSources.constant(type.color)),
+					dev.xkmc.fruitsdelight.init.food.FDCauldrons.jam(type), dev.xkmc.fruitsdelight.init.food.FDCauldrons.jello(type));
+		}
 		for (var melon : FDMelons.values()) {
 			BlockColorRegistry.register(List.of(BlockTintSources.stem()), melon.getStem());
 			BlockColorRegistry.register(List.of(BlockTintSources.constant(0xFFE0C71C)), melon.getAttachedStem());
@@ -54,6 +62,9 @@ public class FruitsDelightClient implements ClientModInitializer {
 						}
 					}
 				}
+			}
+			if (stack.is(dev.xkmc.fruitsdelight.init.food.FDFood.LEMON_SLICE.item)) {
+				list.add(Component.translatable("fruitsdelight.tooltip.lemonade_cauldron").withStyle(net.minecraft.ChatFormatting.GRAY));
 			}
 			if (stack.getItem() instanceof FDFoodItem) return;
 		});

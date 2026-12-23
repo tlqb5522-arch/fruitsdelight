@@ -82,6 +82,8 @@ public class FruitsDelight implements ModInitializer {
 		FDJuice.register();
 		FDFood.register();
 		FDMiscs.register();
+		dev.xkmc.fruitsdelight.init.food.FDCauldrons.register();
+		dev.xkmc.fruitsdelight.init.food.FDCauldrons.init();
 
 		Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, TAB, FabricCreativeModeTab.builder()
 				.title(Component.translatable("itemGroup.fruitsdelight.fruits_delight"))

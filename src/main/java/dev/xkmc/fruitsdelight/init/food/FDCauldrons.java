@@ -1,0 +1,88 @@
+package dev.xkmc.fruitsdelight.init.food;
+
+import dev.xkmc.fruitsdelight.content.cauldrons.CauldronLogic;
+import dev.xkmc.fruitsdelight.content.cauldrons.FDCauldronBlock;
+import dev.xkmc.fruitsdelight.content.cauldrons.FruitCauldronBlock;
+import dev.xkmc.fruitsdelight.content.cauldrons.JamCauldronBlock;
+import dev.xkmc.fruitsdelight.init.FDReg;
+import net.fabricmc.fabric.api.event.player.UseBlockCallback;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.dispenser.BlockSource;
+import net.minecraft.core.dispenser.DefaultDispenseItemBehavior;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.DispenserBlock;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.block.state.BlockState;
+
+import java.util.Locale;
+
+/** Vạc nước chanh / nước quả / mứt / thạch (khối không có vật phẩm riêng, phá ra Vạc). */
+public final class FDCauldrons {
+	public static FDCauldronBlock LEMONADE;
+	private static FruitCauldronBlock[] FRUIT;
+	private static JamCauldronBlock[] JAM;
+	private static JamCauldronBlock[] JELLO;
+
+	private FDCauldrons() {
+	}
+
+	public static FruitCauldronBlock fruit(FruitType type) {
+		return FRUIT[type.ordinal()];
+	}
+
+	public static JamCauldronBlock jam(FruitType type) {
+		return JAM[type.ordinal()];
+	}
+
+	public static JamCauldronBlock jello(FruitType type) {
+		return JELLO[type.ordinal()];
+	}
+
+	private static BlockBehaviour.Properties props() {
+		return BlockBehaviour.Properties.ofFullCopy(Blocks.WATER_CAULDRON);
+	}
+
+	public static void register() {
+		LEMONADE = FDReg.block("lemonade_cauldron", props(), FDCauldronBlock::new);
+		int size = FruitType.values().length;
+		FRUIT = new FruitCauldronBlock[size];
+		JAM = new JamCauldronBlock[size];
+		JELLO = new JamCauldronBlock[size];
+		for (FruitType type : FruitType.values()) {
+			String name = type.name().toLowerCase(Locale.ROOT);
+			int i = type.ordinal();
+			FRUIT[i] = FDReg.block(name + "_cauldron", props(), p -> new FruitCauldronBlock(p, type));
+			JAM[i] = FDReg.block(name + "_jam_cauldron", props(), p -> new JamCauldronBlock(p, type, false));
+			JELLO[i] = FDReg.block(name + "_jello_cauldron", props(), p -> new JamCauldronBlock(p, type, true));
+		}
+	}
+
+	/** Gọi sau khi đã đăng ký vật phẩm: tương tác với Vạc nước của game + máy phân phát. */
+	public static void init() {
+		// Vạc nước của game: chỉ cần Lát chanh vàng / Mứt bấm vào vạc nước đầy.
+		UseBlockCallback.EVENT.register((player, level, hand, hit) -> {
+			BlockPos pos = hit.getBlockPos();
+			BlockState state = level.getBlockState(pos);
+			if (!state.is(Blocks.WATER_CAULDRON) || player.isSpectator()) return InteractionResult.PASS;
+			InteractionResult result = CauldronLogic.useByPlayer(state, level, pos, player, player.getItemInHand(hand));
+			return result != null ? result : InteractionResult.PASS;
+		});
+		DefaultDispenseItemBehavior behavior = new DefaultDispenseItemBehavior() {
+			@Override
+			protected ItemStack execute(BlockSource source, ItemStack stack) {
+				ServerLevel level = source.level();
+				BlockPos pos = source.pos().relative(source.state().getValue(DispenserBlock.FACING));
+				BlockState state = level.getBlockState(pos);
+				if (CauldronLogic.useStack(state, level, pos, stack)) return stack;
+				return super.execute(source, stack); // không phải vạc: nhả ra như thường
+			}
+		};
+		DispenserBlock.registerBehavior(FDFood.LEMON_SLICE.item, behavior);
+		for (FruitType type : FruitType.values()) {
+			DispenserBlock.registerBehavior(type.getJam(), behavior);
+		}
+	}
+}
