@@ -9,7 +9,11 @@
     "FoodDataMixin",
     "LivingEntityMixin",
     "PlayerMixin",
-    "LayeredCauldronBlockMixin"
+    "LayeredCauldronBlockMixin",
+    "PistonStructureResolverMixin",
+    "FrictionMixin",
+    "AbstractBoatMixin",
+    "AvatarMixin"
   ],
   "client": [
     "BlockBoilMixin"

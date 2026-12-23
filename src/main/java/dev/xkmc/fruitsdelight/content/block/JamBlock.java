@@ -4,8 +4,8 @@ import dev.xkmc.fruitsdelight.init.food.IFruitType;
 import net.minecraft.world.level.block.HoneyBlock;
 
 /**
- * Khối mứt: dính và trượt như khối mật ong. Vanilla 26.x chỉ coi khối mật/slime là dính
- * với pít-tông, nên phần "dính với thạch cùng loại" của bản gốc chưa có (đợt sau, mixin PistonStructureResolver).
+ * Khối mứt: dính và trượt như khối mật ong. Với pít-tông: kéo khối thường theo, không dính khối dính khác,
+ * dính với khối thạch cùng loại quả (PistonStructureResolverMixin).
  */
 public class JamBlock extends HoneyBlock {
 
