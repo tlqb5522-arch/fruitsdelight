@@ -163,10 +163,11 @@ public final class CauldronStation {
 			this.planned = null;
 			Item item = stack.getItem();
 			boolean stirred = CauldronLogic.needsStir(stack);
-			if (usable && CauldronLogic.useFromStation(state, station.level(), station.pos(), this.cook, stack)) {
+			if (usable && CauldronLogic.useByPlayer(state, station.level(), station.pos(), this.cook, stack) != null) {
 				if (stirred) this.wait = STEP_TICKS;
 				else this.toss(station, item);
-				station.state().setItem(IN_SLOT, stack);
+				// Đã khuấy tan thì ô trống, kể cả ở chế độ Sáng tạo (không trừ đồ)
+				station.state().setItem(IN_SLOT, stirred ? ItemStack.EMPTY : stack);
 				return;
 			}
 			// Vạc không nhận thêm: trả phần còn lại
