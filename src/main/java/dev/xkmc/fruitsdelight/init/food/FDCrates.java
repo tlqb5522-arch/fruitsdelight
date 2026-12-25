@@ -25,6 +25,11 @@ public class FDCrates {
 		for (var e : FDPineapple.values()) add(e.name());
 		for (var e : dev.xkmc.fruitsdelight.init.plants.FDFruits.values()) add(e.name());
 		add("apple");
+		// Crate Delight đã có Thùng táo: ẩn thùng của mình khỏi tab Sáng tạo (công thức đóng thùng cũng tắt, xem
+		// recipe/apple_crate.json). Khối vẫn giữ để thùng đã có trong thế giới không mất, vẫn tháo ra 9 táo được.
+		if (net.fabricmc.loader.api.FabricLoader.getInstance().isModLoaded("cratedelight")) {
+			FDReg.TAB.remove(CRATES.getLast().asItem());
+		}
 	}
 
 	private static void add(String str) {
