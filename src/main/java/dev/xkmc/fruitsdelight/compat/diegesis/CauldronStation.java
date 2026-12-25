@@ -18,6 +18,8 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -32,7 +34,7 @@ import java.util.List;
 
 /**
  * Trạm Vạc kiểu Hands-on Delight, dựng trên Diegesis: camera lại gần, thả đồ vào vạc hoặc chọn món trong sổ cho nguyên liệu
- * tự bay từ túi vào, nhấn món bên cạnh để múc. Chỉ mở với Vạc nước đầy có lửa bên dưới và các vạc của Fruits Delight.
+ * tự bay từ túi vào, giữ chuột ở thìa để khuấy cho chanh, đường, bóng nhờn tan ra, nhấn món bên cạnh để múc. Chỉ mở với Vạc nước đầy có lửa bên dưới và các vạc của Fruits Delight.
  * Mọi thứ nằm ở trạng thái khối; từng bước nấu vẫn là {@link CauldronLogic}. Chỉ được gọi khi có cài Diegesis.
  */
 public final class CauldronStation {
@@ -45,6 +47,13 @@ public final class CauldronStation {
 	public static final String TOSS_ITEM = "item";
 	/** Số tick giữa hai món đồ cho vào liên tiếp. */
 	private static final int STEP_TICKS = 4;
+	public static final String ACTION_STIR = "stir";
+	/** Hiệu ứng một nhịp khuấy, kèm số nhịp đã được. */
+	public static final Identifier STIR = FruitsDelight.loc("cauldron_stir");
+	public static final String STIR_DONE = "done";
+	/** Số nhịp để tan một nguyên liệu, và số tick mỗi nhịp khi giữ chuột. */
+	public static final int STIRS = 5;
+	public static final int STIR_TICKS = 10;
 	private static final SlotRef IN_SLOT = SlotRef.of(IN);
 
 	public static final StationType TYPE = Diegesis.station(FruitsDelight.loc("cauldron"))
@@ -86,6 +95,10 @@ public final class CauldronStation {
 		private @Nullable CauldronRecipe plan;
 		private @Nullable BlockState seen;
 		private int wait;
+		/** Thứ sổ công thức vừa cho vào ô, đang chờ khuấy. */
+		private @Nullable Item planned;
+		private int stirs;
+		private int sinceStir = STIR_TICKS;
 
 		@Override
 		public void onOpen(StationContext station, Player player) {
@@ -97,6 +110,8 @@ public final class CauldronStation {
 			if (this.cook != player) return;
 			this.cook = null;
 			this.plan = null;
+			this.planned = null;
+			this.stirs = 0;
 		}
 
 		@Override
@@ -118,26 +133,63 @@ public final class CauldronStation {
 				this.seen = state;
 				this.updateOutputs(station);
 			}
+			this.sinceStir++;
 			if (--this.wait > 0 || this.cook == null) return;
 			ItemStack placed = station.state().getItem(IN_SLOT);
 			if (!placed.isEmpty()) {
-				this.plan = null; // người chơi tự tay cho đồ vào thì thôi nấu theo sổ
+				if (placed.getItem() != this.planned) this.plan = null; // người chơi tự tay cho đồ vào thì thôi nấu theo sổ
 				this.usePlaced(station, state, placed.copy());
-			} else if (this.plan != null) {
-				this.cookStep(station, state);
+			} else if (this.planned != null) {
+				this.planned = null; // đồ sổ cho vào đã bị lấy ra: thôi nấu
+				this.plan = null;
+				this.stirs = 0;
+			} else {
+				this.stirs = 0;
+				if (this.plan != null) this.cookStep(station, state);
 			}
 		}
 
 		private void usePlaced(StationContext station, BlockState state, ItemStack stack) {
+			boolean usable = CauldronLogic.resolve(state, station.level(), station.pos(), stack) != null;
+			if (usable && CauldronLogic.needsStir(stack)) {
+				// Nằm lại trong vạc chờ khuấy; chỉ cần một cái, phần thừa trả lại
+				if (stack.getCount() > 1) {
+					this.giveBack(station, stack.split(stack.getCount() - 1));
+					station.state().setItem(IN_SLOT, stack);
+				}
+				if (this.stirs < STIRS) return;
+			}
+			this.stirs = 0;
+			this.planned = null;
 			Item item = stack.getItem();
-			if (CauldronLogic.useByPlayer(state, station.level(), station.pos(), this.cook, stack) != null) {
-				this.toss(station, item);
+			boolean stirred = CauldronLogic.needsStir(stack);
+			if (usable && CauldronLogic.useFromStation(state, station.level(), station.pos(), this.cook, stack)) {
+				if (stirred) this.wait = STEP_TICKS;
+				else this.toss(station, item);
 				station.state().setItem(IN_SLOT, stack);
 				return;
 			}
 			// Vạc không nhận thêm: trả phần còn lại
 			station.state().setItem(IN_SLOT, ItemStack.EMPTY);
+			this.giveBack(station, stack);
+		}
+
+		private void giveBack(StationContext station, ItemStack stack) {
 			if (!this.cook.getInventory().add(stack)) Block.popResource(station.level(), station.pos().above(), stack);
+		}
+
+		/** Một nhịp khuấy; đủ nhịp thì thứ đang chờ trong vạc tan ra. Khuấy lúc không có gì chờ thì chỉ để vui. */
+		private void stir(StationContext station, Player player) {
+			if (this.sinceStir < STIR_TICKS - 2) return;
+			this.sinceStir = 0;
+			this.cook = player;
+			ItemStack placed = station.state().getItem(IN_SLOT);
+			if (CauldronLogic.needsStir(placed) && CauldronLogic.resolve(station.blockState(), station.level(), station.pos(), placed) != null) this.stirs++;
+			else this.stirs = 0;
+			station.level().playSound(null, station.pos(), SoundEvents.GENERIC_SPLASH, SoundSource.BLOCKS, 0.15F, 1.5F);
+			CompoundTag data = new CompoundTag();
+			data.putInt(STIR_DONE, this.stirs);
+			station.effect(STIR, null, data);
 		}
 
 		private void toss(StationContext station, Item item) {
@@ -159,7 +211,17 @@ public final class CauldronStation {
 				return;
 			}
 			Item item = stack.getItem();
-			if (CauldronLogic.useByPlayer(state, station.level(), station.pos(), this.cook, stack) != null) {
+			if (CauldronLogic.needsStir(stack)) {
+				if (CauldronLogic.resolve(state, station.level(), station.pos(), stack) == null) {
+					this.plan = null;
+					return;
+				}
+				station.state().setItem(IN_SLOT, this.cook.getAbilities().instabuild ? stack.copyWithCount(1) : stack.split(1));
+				this.cook.getInventory().setChanged();
+				this.planned = item;
+				this.stirs = 0;
+				this.toss(station, item);
+			} else if (CauldronLogic.useByPlayer(state, station.level(), station.pos(), this.cook, stack) != null) {
 				this.cook.getInventory().setChanged();
 				this.toss(station, item);
 			} else {
@@ -188,6 +250,10 @@ public final class CauldronStation {
 		/** Chọn một món trong sổ: đủ nguyên liệu và có lửa thì nấu tới cùng, không thì báo còn thiếu gì. */
 		@Override
 		public void onCustomAction(StationContext station, Player player, String action, CompoundTag data) {
+			if (ACTION_STIR.equals(action)) {
+				this.stir(station, player);
+				return;
+			}
 			if (!ACTION_COOK.equals(action)) return;
 			CauldronRecipe recipe = CauldronRecipe.byKey(data.getStringOr(RECIPE, ""));
 			if (recipe == null) return;

@@ -152,6 +152,23 @@ public final class CauldronLogic {
 		return tpl == null ? ItemStack.EMPTY : tpl.create();
 	}
 
+	/** Bước này phải khuấy mới xong ở trạm Vạc: chanh thành nước chanh, đường thành mứt, bóng nhờn thành thạch. */
+	public static boolean needsStir(ItemStack stack) {
+		return stack.is(FDFood.LEMON_SLICE.item) || stack.is(Items.SUGAR) || stack.is(Items.SLIME_BALL);
+	}
+
+	/** Dùng một cái trong chồng đồ đã thả vào trạm Vạc; luôn trừ một, kể cả ở chế độ sáng tạo, để thả mấy cái thì được bấy nhiêu. */
+	public static boolean useFromStation(BlockState state, Level level, BlockPos pos, Player player, ItemStack stack) {
+		Step step = resolve(state, level, pos, stack);
+		if (step == null) return false;
+		ItemStack remain = remainder(stack);
+		stack.shrink(1);
+		give(level, pos, player, step.output());
+		give(level, pos, player, remain);
+		apply(level, pos, step);
+		return true;
+	}
+
 	/** Người chơi cầm đồ bấm vào vạc. null = không phải đồ của vạc (để game xử lý tiếp). */
 	public static @Nullable InteractionResult useByPlayer(BlockState state, Level level, BlockPos pos, Player player, ItemStack stack) {
 		Step step = resolve(state, level, pos, stack);

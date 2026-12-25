@@ -7,7 +7,9 @@ import com.pockyl.diegesis.api.client.StationView;
 import com.pockyl.diegesis.api.client.book.BookPage;
 import com.pockyl.diegesis.api.client.book.BookSource;
 import com.pockyl.diegesis.api.client.book.BookTab;
+import com.pockyl.diegesis.api.event.SceneEvent;
 import com.pockyl.diegesis.api.scene.Visual;
+import com.pockyl.diegesis.api.state.SlotRef;
 import dev.xkmc.fruitsdelight.client.CauldronTint;
 import dev.xkmc.fruitsdelight.compat.diegesis.CauldronStation;
 import dev.xkmc.fruitsdelight.content.cauldrons.CauldronLogic;
@@ -38,6 +40,12 @@ public final class CauldronStationClient implements StationBehavior {
 	private static final int TOSSES = 3;
 	private static final int PIP_OFF = 0xFF3A3A40;
 	private static final float TOSS_TIME = 0.28F;
+	/** Chỗ thìa nghỉ so với giữa vạc, vòng khuấy (điểm ảnh) và độ nghiêng của cán (độ). */
+	private static final float SPOON_X = 3.6F;
+	private static final float SPOON_Z = 3.0F;
+	private static final float STIR_RADIUS = 3.2F;
+	private static final float SPOON_LEAN = 16.0F;
+	private static final float STIR_LEAN = 9.0F;
 
 	private BlockState shown;
 	private boolean shownHeat;
@@ -45,6 +53,15 @@ public final class CauldronStationClient implements StationBehavior {
 	private float clock;
 	private final float[] tossLeft = new float[TOSSES];
 	private int nextToss;
+	/** Đang giữ thìa; còn bao lâu thì thìa ngừng (người đứng xem cũng thấy khuấy); số nhịp đã được. */
+	private boolean held;
+	private int untilSend;
+	private float stirLeft;
+	private float strength;
+	private float angle;
+	private int stirs;
+	private Item waiting = Items.AIR;
+	private int shownStirs;
 
 	private CauldronStationClient(StationView view) {
 	}
@@ -55,7 +72,29 @@ public final class CauldronStationClient implements StationBehavior {
 	}
 
 	@Override
+	public void onClose(StationView view) {
+		this.held = false;
+	}
+
+	@Override
+	public void onEvent(StationView view, SceneEvent event) {
+		if (!(event instanceof SceneEvent.Stroke stroke) || !"spoon".equals(stroke.node())) return;
+		if (stroke.phase() == SceneEvent.Stroke.Phase.START) {
+			this.held = true;
+			this.stir(view);
+		} else if (stroke.phase() == SceneEvent.Stroke.Phase.END) {
+			this.held = false;
+		}
+	}
+
+	private void stir(StationView view) {
+		this.untilSend = CauldronStation.STIR_TICKS;
+		view.sendAction(CauldronStation.ACTION_STIR, new CompoundTag());
+	}
+
+	@Override
 	public void onSceneReady(StationView view) {
+		this.held = false;
 		this.shown = null;
 		for (int i = 0; i < TOSSES; i++) {
 			this.tossLeft[i] = 0;
@@ -66,13 +105,19 @@ public final class CauldronStationClient implements StationBehavior {
 
 	@Override
 	public void tick(StationView view) {
+		if (this.held && --this.untilSend <= 0) this.stir(view);
 		this.refresh(view);
 	}
 
 	private void refresh(StationView view) {
 		BlockState state = view.level().getBlockState(view.pos());
 		boolean heat = CauldronLogic.heated(view.level(), view.pos());
-		if (state == this.shown && heat == this.shownHeat) return;
+		ItemStack placed = view.state().getItem(SlotRef.of(CauldronStation.IN));
+		Item now = CauldronLogic.needsStir(placed) ? placed.getItem() : Items.AIR;
+		if (now != this.waiting) this.stirs = 0;
+		if (state == this.shown && heat == this.shownHeat && now == this.waiting && this.stirs == this.shownStirs) return;
+		this.waiting = now;
+		this.shownStirs = this.stirs;
 		this.shown = state;
 		this.shownHeat = heat;
 
@@ -107,13 +152,19 @@ public final class CauldronStationClient implements StationBehavior {
 			if (left == 3) ghosts = fruits();
 			text = Component.translatable("fruitsdelight.cauldron.tip.lemonade", state.getBlock().getName(), left);
 		}
+		if (now != Items.AIR) {
+			// Đang chờ khuấy: thanh vạch thành thanh tiến độ màu trắng
+			lit = PIPS * Math.min(this.stirs, CauldronStation.STIRS) / CauldronStation.STIRS;
+			color = 0xFFFFFFFF;
+			text = Component.translatable("fruitsdelight.cauldron.tip.stir", placed.getHoverName());
+		}
 		if (!heat) text = text.copy().append("\n").append(Component.translatable("fruitsdelight.cauldron.cold"));
 
 		Component tip = text;
 		List<ItemStack> next = ghosts;
 		view.node("gauge").ifPresent(node -> node.setTooltip(tip));
 		view.node("in").ifPresent(node -> node.setGhostItems(next));
-		boolean bar = lit > 0;
+		boolean bar = lit > 0 || now != Items.AIR;
 		for (int i = 0; i < PIPS; i++) {
 			int tint = i < lit ? color : PIP_OFF;
 			view.node("pip_" + i).ifPresent(node -> {
@@ -142,7 +193,24 @@ public final class CauldronStationClient implements StationBehavior {
 	@Override
 	public void frame(StationView view, float deltaSeconds) {
 		float step = Math.min(deltaSeconds, 0.1F);
-		this.clock += step;
+		this.stirLeft = Math.max(0.0F, this.stirLeft - step);
+		boolean stirring = this.held || this.stirLeft > 0.0F;
+		this.strength = stirring ? Math.min(1.0F, this.strength + step * 4.0F) : Math.max(0.0F, this.strength - step * 2.5F);
+		if (this.strength > 0.0F) this.angle = (this.angle + step * this.strength * 6.5F) % (float) (Math.PI * 2.0);
+		else this.angle = 0.0F;
+		float power = this.strength;
+		float turn = this.angle;
+		// Thìa đi vòng tròn quanh vạc, cán luôn ngả ra ngoài; thôi khuấy thì về chỗ nghỉ (bên trái, phía sau)
+		view.node("spoon").ifPresent(node -> {
+			float x = power * (STIR_RADIUS * (float) Math.cos(turn) - SPOON_X);
+			float z = power * (STIR_RADIUS * (float) Math.sin(turn) - SPOON_Z);
+			node.moveTo(x, 0.0F, z, 0.0F);
+			node.rotateTo(SPOON_LEAN * (1.0F - power) + power * STIR_LEAN * (float) Math.sin(turn), 0.0F,
+					-SPOON_LEAN * (1.0F - power) - power * STIR_LEAN * (float) Math.cos(turn), 0.0F);
+		});
+		// Thứ chờ khuấy và quả nổi trôi theo thìa
+		view.node("in").ifPresent(node -> node.moveTo(power * 1.8F * (float) Math.cos(turn - 0.9F), 0.0F, power * 1.8F * (float) Math.sin(turn - 0.9F), 0.0F));
+		this.clock += step * (1.0F + 3.0F * power);
 		for (int i = 0; i < this.floating && i < FLOATS; i++) {
 			float at = this.clock * 1.6F + i * 1.9F;
 			view.node("float_" + i).ifPresent(node -> node.moveTo((float) Math.cos(at * 0.4F) * 0.5F, (float) Math.sin(at) * 0.25F, (float) Math.sin(at * 0.4F) * 0.5F, 0.0F));
@@ -156,6 +224,11 @@ public final class CauldronStationClient implements StationBehavior {
 
 	@Override
 	public void onEffect(StationView view, Identifier effect, String node, CompoundTag data) {
+		if (effect.equals(CauldronStation.STIR)) {
+			this.stirs = data.getIntOr(CauldronStation.STIR_DONE, 0);
+			this.stirLeft = (CauldronStation.STIR_TICKS + 3) / 20.0F;
+			return;
+		}
 		if (!effect.equals(CauldronStation.TOSS)) return;
 		Identifier id = Identifier.tryParse(data.getStringOr(CauldronStation.TOSS_ITEM, ""));
 		Item item = id == null ? Items.AIR : BuiltInRegistries.ITEM.getValue(id);

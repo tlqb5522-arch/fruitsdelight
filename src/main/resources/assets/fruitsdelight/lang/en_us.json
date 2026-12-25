@@ -452,5 +452,7 @@
   "fruitsdelight.cauldron.book.all": "All",
   "fruitsdelight.cauldron.book.jam": "Jams",
   "fruitsdelight.cauldron.book.jello": "Jellos",
-  "fruitsdelight.cauldron.book.recent": "Made lately"
+  "fruitsdelight.cauldron.book.recent": "Made lately",
+  "fruitsdelight.cauldron.spoon": "Hold the mouse button to stir",
+  "fruitsdelight.cauldron.tip.stir": "%s is in the cauldron\nHold the mouse on the spoon to stir it in"
 }
