@@ -19,25 +19,6 @@
             },
             {
               "type": "minecraft:item",
-              "name": "fruitsdelight:pear",
-              "condition": {
-                "type": "minecraft:match_block",
-                "blocks": "fruitsdelight:pear_leaves",
-                "state": {
-                  "type": "fruits"
-                }
-              },
-              "modifier": {
-                "type": "minecraft:apply_bonus",
-                "enchantment": "minecraft:fortune",
-                "formula": "minecraft:uniform_bonus_count",
-                "parameters": {
-                  "bonusMultiplier": 1
-                }
-              }
-            },
-            {
-              "type": "minecraft:item",
               "name": "fruitsdelight:pear_sapling",
               "condition": {
                 "type": "minecraft:table_bonus",

@@ -1,6 +1,12 @@
 {
-  "parent": "minecraft:block/leaves",
+  "parent": "minecraft:block/cube",
   "textures": {
-    "all": "fruitsdelight:block/mangosteen_fruits"
+    "particle": "fruitsdelight:block/mangosteen_leaves",
+    "down": "fruitsdelight:block/mangosteen_flowers",
+    "up": "fruitsdelight:block/mangosteen_leaves",
+    "north": "fruitsdelight:block/mangosteen_leaves",
+    "south": "fruitsdelight:block/mangosteen_leaves",
+    "east": "fruitsdelight:block/mangosteen_leaves",
+    "west": "fruitsdelight:block/mangosteen_leaves"
   }
 }

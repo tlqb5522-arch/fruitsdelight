@@ -1,6 +1,12 @@
 {
-  "parent": "minecraft:block/leaves",
+  "parent": "minecraft:block/cube",
   "textures": {
-    "all": "fruitsdelight:block/lychee_fruits"
+    "particle": "fruitsdelight:block/lychee_leaves",
+    "down": "fruitsdelight:block/lychee_flowers",
+    "up": "fruitsdelight:block/lychee_leaves",
+    "north": "fruitsdelight:block/lychee_leaves",
+    "south": "fruitsdelight:block/lychee_leaves",
+    "east": "fruitsdelight:block/lychee_leaves",
+    "west": "fruitsdelight:block/lychee_leaves"
   }
 }

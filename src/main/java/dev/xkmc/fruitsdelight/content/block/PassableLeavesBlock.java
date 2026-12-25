@@ -1,24 +1,26 @@
 package dev.xkmc.fruitsdelight.content.block;
 
-import dev.xkmc.fruitsdelight.util.FDConfig;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.util.StringRepresentable;
-import net.minecraft.world.InteractionResult;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.BonemealSource;
 import net.minecraft.world.level.block.BonemealableBlock;
-import net.minecraft.world.level.block.LeavesBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
-import org.jspecify.annotations.Nullable;
 
 import java.util.Locale;
+import java.util.function.Supplier;
 
+/**
+ * Lá cây ăn quả: chỉ mặt quay xuống đất ra hoa, rồi đậu một quả treo ngay bên dưới ({@link HangingFruitBlock}).
+ * Trạng thái FRUITS chỉ còn ở thế giới cũ, coi như đang ra hoa. Lá người chơi tự đặt không ra quả.
+ */
 public class PassableLeavesBlock extends BaseLeavesBlock implements BonemealableBlock {
 
 	public enum State implements StringRepresentable {
@@ -32,21 +34,12 @@ public class PassableLeavesBlock extends BaseLeavesBlock implements Bonemealable
 
 	public static final EnumProperty<State> STATE = EnumProperty.create("type", State.class);
 
-	public PassableLeavesBlock(Properties props) {
+	private final Supplier<Block> hangingFruit;
+
+	public PassableLeavesBlock(Supplier<Block> hangingFruit, Properties props) {
 		super(props);
+		this.hangingFruit = hangingFruit;
 	}
-
-	@Override
-	protected InteractionResult doClick(Level level, BlockPos pos, BlockState state) {
-		if (state.getValue(STATE) == State.FRUITS) {
-			if (level instanceof ServerLevel sl) {
-				dropFruit(state, sl, pos, level.getRandom());
-			}
-			return InteractionResult.SUCCESS;
-		}
-		return InteractionResult.PASS;
-	}
-
 
 	@Override
 	protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
@@ -54,70 +47,60 @@ public class PassableLeavesBlock extends BaseLeavesBlock implements Bonemealable
 		builder.add(STATE);
 	}
 
-	protected void doDropFruit(BlockState state, ServerLevel level, BlockPos pos) {
-		dropResources(state, level, pos);
-	}
-
-	protected void dropFruit(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
-		doDropFruit(state, level, pos);
-		level.setBlockAndUpdate(pos, state.setValue(STATE, State.LEAVES));
-	}
-
 	@Override
 	public boolean isRandomlyTicking(BlockState state) {
-		if (state.getValue(PERSISTENT)) return false;
-		if (state.getValue(STATE) != State.LEAVES) return true;
-		return super.isRandomlyTicking(state);
+		return !state.getValue(PERSISTENT);
 	}
 
 	@Override
 	public void randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
-		if (!state.getValue(PERSISTENT) && !decaying(state)) {
-			State st = state.getValue(STATE);
-			if (st == State.FLOWERS) {
-				boolean grow = random.nextDouble() < FDConfig.fruitsGrowChance;
-				if (grow) {
-					level.setBlockAndUpdate(pos, state.setValue(STATE, State.FRUITS));
-					var next = findNextFlowerTarget(level, pos,
-							e -> !e.getValue(PERSISTENT) && e.getValue(STATE) == State.LEAVES);
-					if (next != null) {
-						var ns = level.getBlockState(next);
-						level.setBlockAndUpdate(next, ns.setValue(STATE, State.FLOWERS));
-					}
-					return;
-				}
-			}
-			if (st == State.FRUITS) {
-				if (random.nextDouble() < FDConfig.fruitsDropChance) {
-					dropFruit(state, level, pos, random);
-					return;
-				}
-			}
+		if (state.getValue(PERSISTENT) || decaying(state)) {
+			super.randomTick(state, level, pos, random);
+		} else if (random.nextInt(6) == 0) {
+			advance(state, level, pos);
 		}
-		super.randomTick(state, level, pos, random);
+	}
+
+	private void advance(BlockState state, ServerLevel level, BlockPos pos) {
+		boolean flowering = state.getValue(STATE) != State.LEAVES;
+		if (!hasRoomBelow(level, pos)) {
+			if (flowering) level.setBlock(pos, state.setValue(STATE, State.LEAVES), 2);
+		} else if (!flowering) {
+			level.setBlock(pos, state.setValue(STATE, State.FLOWERS), 2);
+		} else {
+			level.setBlockAndUpdate(pos.below(), hangingFruit.get().defaultBlockState());
+			level.setBlock(pos, state.setValue(STATE, State.LEAVES), 2);
+		}
+	}
+
+	/** Dưới lá là ô trống và bốn ô cạnh ô đó chưa có quả, để quả không mọc san sát. */
+	private boolean hasRoomBelow(LevelReader level, BlockPos pos) {
+		BlockPos below = pos.below();
+		if (!level.getBlockState(below).isAir()) return false;
+		for (Direction dir : Direction.Plane.HORIZONTAL) {
+			if (level.getBlockState(below.relative(dir)).is(hangingFruit.get())) return false;
+		}
+		return true;
+	}
+
+	// Lá tự đặt: bột xương chỉ để đổi qua lại giữa lá và lá có hoa (trang trí).
+	@Override
+	public boolean isValidBonemealTarget(LevelReader level, BlockPos pos, BlockState state, BonemealSource source) {
+		return state.getValue(PERSISTENT) || hasRoomBelow(level, pos);
 	}
 
 	@Override
-	public BlockState flowerState() {
-		return defaultBlockState().setValue(PassableLeavesBlock.STATE, PassableLeavesBlock.State.FLOWERS);
-	}
-
-	@Override
-	public boolean isValidBonemealTarget(LevelReader level, BlockPos pos, BlockState state, net.minecraft.world.level.block.BonemealSource source) {
-		return state.getValue(PERSISTENT) || state.getValue(STATE) == State.FLOWERS;
-	}
-
-	@Override
-	public boolean isBonemealSuccess(Level level, RandomSource r, BlockPos pos, BlockState state, net.minecraft.world.level.block.BonemealSource source) {
+	public boolean isBonemealSuccess(Level level, RandomSource r, BlockPos pos, BlockState state, BonemealSource source) {
 		return true;
 	}
 
 	@Override
-	public void performBonemeal(ServerLevel level, RandomSource r, BlockPos pos, BlockState state, net.minecraft.world.level.block.BonemealSource source) {
-		level.setBlockAndUpdate(pos, state.cycle(STATE));
+	public void performBonemeal(ServerLevel level, RandomSource r, BlockPos pos, BlockState state, BonemealSource source) {
+		if (state.getValue(PERSISTENT)) {
+			level.setBlockAndUpdate(pos, state.setValue(STATE, state.getValue(STATE) == State.LEAVES ? State.FLOWERS : State.LEAVES));
+		} else {
+			advance(state, level, pos);
+		}
 	}
-
-
-
 
 }

@@ -1,6 +1,12 @@
 {
-  "parent": "minecraft:block/leaves",
+  "parent": "minecraft:block/cube",
   "textures": {
-    "all": "fruitsdelight:block/persimmon_fruits"
+    "particle": "fruitsdelight:block/persimmon_leaves",
+    "down": "fruitsdelight:block/persimmon_flowers",
+    "up": "fruitsdelight:block/persimmon_leaves",
+    "north": "fruitsdelight:block/persimmon_leaves",
+    "south": "fruitsdelight:block/persimmon_leaves",
+    "east": "fruitsdelight:block/persimmon_leaves",
+    "west": "fruitsdelight:block/persimmon_leaves"
   }
 }
