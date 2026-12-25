@@ -1,6 +1,6 @@
 {
   "$schema": "https://raw.githubusercontent.com/Pocky-l/diegesis/main/docs/schema/scene.schema.json",
-  "$comment": "Trạm Vạc. Khối vạc vẫn do game vẽ (nước đã có màu theo quả và độ đậm); cảnh thêm thanh độ đậm trên miệng vạc phía người nấu, quả nổi, đồ bay vào, món múc được ở bên phải và sổ công thức bên trái. Góc máy và chỗ treo sổ giống Chum ủ của Hands-on Delight vì cùng cỡ khối.",
+  "$comment": "Trạm Vạc. Khối vạc vẫn do game vẽ (nước đã có màu theo quả và độ đậm); cảnh thêm thanh độ đậm trên miệng vạc phía người nấu, thìa khuấy, quả nổi, đồ bay vào, món múc được ở bên phải và sổ công thức bên trái. Góc máy và chỗ treo sổ giống Chum ủ của Hands-on Delight vì cùng cỡ khối.",
   "work_plane": 16,
   "idle_visible": false,
   "camera": {
@@ -83,6 +83,36 @@
         "ghost_alpha": 0.35,
         "count_facing": "camera"
       }
+    },
+    {
+      "id": "spoon",
+      "pos": [
+        11.6,
+        15,
+        11
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "visual": {
+        "model": "fruitsdelight:diegesis/cauldron_spoon"
+      },
+      "strokes": true,
+      "collider": {
+        "from": [
+          -2,
+          0.5,
+          -2
+        ],
+        "to": [
+          2,
+          13.5,
+          2
+        ]
+      },
+      "tooltip": "fruitsdelight.cauldron.spoon"
     },
     {
       "id": "serving",
