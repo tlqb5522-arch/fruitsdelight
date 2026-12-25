@@ -374,5 +374,20 @@
   "block.fruitsdelight.hanging_kiwi": "Quả kiwi",
   "item.fruitsdelight.green_fig": "Sung xanh",
   "block.fruitsdelight.hanging_fig": "Quả sung",
-  "tooltip.fruitsdelight.green_fruit": "Hái bằng dao lúc quả còn xanh"
+  "tooltip.fruitsdelight.green_fruit": "Hái bằng dao lúc quả còn xanh",
+  "fruitsdelight.cauldron.cold": "Vạc phải có lửa bên dưới",
+  "fruitsdelight.cauldron.other": "Vạc đang chứa thứ khác, không nấu món này được",
+  "fruitsdelight.cauldron.ready": "Món đã xong, múc bằng %s",
+  "fruitsdelight.cauldron.missing": "Còn thiếu %s × %s",
+  "fruitsdelight.cauldron.container": "Cần %s để múc",
+  "fruitsdelight.cauldron.tip.water": "Nước đang đun: cho Lát chanh vào, hoặc chọn món trong sổ",
+  "fruitsdelight.cauldron.tip.lemonade": "%s: còn %s phần\nMúc bằng Chai thuỷ tinh, hoặc thả quả vào để nấu mứt",
+  "fruitsdelight.cauldron.tip.fruit": "%s: độ đậm %s/%s\nCho thêm %s",
+  "fruitsdelight.cauldron.tip.sugar": "%s: độ đậm %s/%s\nĐủ đậm rồi, cho Đường vào",
+  "fruitsdelight.cauldron.tip.jam": "%s: còn %s phần\nMúc bằng Chai thuỷ tinh, hoặc thả Bóng nhờn vào để làm thạch",
+  "fruitsdelight.cauldron.tip.jello": "%s: còn %s phần\nMúc bằng Bát",
+  "fruitsdelight.cauldron.book.all": "Tất cả",
+  "fruitsdelight.cauldron.book.jam": "Mứt",
+  "fruitsdelight.cauldron.book.jello": "Thạch",
+  "fruitsdelight.cauldron.book.recent": "Vừa nấu gần đây"
 }

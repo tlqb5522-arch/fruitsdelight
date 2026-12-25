@@ -1,0 +1,429 @@
+{
+  "$schema": "https://raw.githubusercontent.com/Pocky-l/diegesis/main/docs/schema/scene.schema.json",
+  "$comment": "Trạm Vạc. Khối vạc vẫn do game vẽ (nước đã có màu theo quả và độ đậm); cảnh thêm thanh độ đậm trên miệng vạc phía người nấu, quả nổi, đồ bay vào, món múc được ở bên phải và sổ công thức bên trái. Góc máy và chỗ treo sổ giống Chum ủ của Hands-on Delight vì cùng cỡ khối.",
+  "work_plane": 16,
+  "idle_visible": false,
+  "camera": {
+    "position": [
+      8,
+      67.6,
+      -35.0
+    ],
+    "target": [
+      8,
+      14,
+      10
+    ],
+    "fov": 30
+  },
+  "interface": {
+    "hide_player": true,
+    "inventory_panel": false,
+    "outline_color": "#FFFFE8C0"
+  },
+  "inventory_drawer": {
+    "side": "bottom",
+    "style": "minimal",
+    "always_open": true,
+    "compact": true,
+    "background": "#00000000",
+    "slot_color": "#8C1E140C"
+  },
+  "nodes": [
+    {
+      "id": "gauge",
+      "pos": [
+        8,
+        0,
+        8
+      ],
+      "collider": {
+        "from": [
+          -6,
+          3,
+          -6
+        ],
+        "to": [
+          6,
+          15,
+          6
+        ]
+      },
+      "tooltip": "fruitsdelight.cauldron.tip.water"
+    },
+    {
+      "id": "mouth",
+      "drop_zone": "ingredient",
+      "collider": {
+        "from": [
+          2,
+          14,
+          2
+        ],
+        "to": [
+          14,
+          16,
+          14
+        ]
+      }
+    },
+    {
+      "id": "in",
+      "pos": [
+        8,
+        16.3,
+        8
+      ],
+      "slot": {
+        "slot": "ingredient",
+        "display": "floating",
+        "size": 5,
+        "counts": "always",
+        "idle_highlight": 0.2,
+        "ghost_alpha": 0.35,
+        "count_facing": "camera"
+      }
+    },
+    {
+      "id": "serving",
+      "pos": [
+        -3.5,
+        15,
+        8
+      ],
+      "output": {
+        "output": "serving",
+        "display": "floating",
+        "size": 6,
+        "count_facing": "camera"
+      }
+    },
+    {
+      "id": "pip_0",
+      "pos": [
+        13.5,
+        16,
+        1
+      ],
+      "visual": {
+        "model": "fruitsdelight:diegesis/cauldron_pip"
+      },
+      "pickable": false,
+      "hidden": true
+    },
+    {
+      "id": "pip_1",
+      "pos": [
+        12.5,
+        16,
+        1
+      ],
+      "visual": {
+        "model": "fruitsdelight:diegesis/cauldron_pip"
+      },
+      "pickable": false,
+      "hidden": true
+    },
+    {
+      "id": "pip_2",
+      "pos": [
+        11.5,
+        16,
+        1
+      ],
+      "visual": {
+        "model": "fruitsdelight:diegesis/cauldron_pip"
+      },
+      "pickable": false,
+      "hidden": true
+    },
+    {
+      "id": "pip_3",
+      "pos": [
+        10.5,
+        16,
+        1
+      ],
+      "visual": {
+        "model": "fruitsdelight:diegesis/cauldron_pip"
+      },
+      "pickable": false,
+      "hidden": true
+    },
+    {
+      "id": "pip_4",
+      "pos": [
+        9.5,
+        16,
+        1
+      ],
+      "visual": {
+        "model": "fruitsdelight:diegesis/cauldron_pip"
+      },
+      "pickable": false,
+      "hidden": true
+    },
+    {
+      "id": "pip_5",
+      "pos": [
+        8.5,
+        16,
+        1
+      ],
+      "visual": {
+        "model": "fruitsdelight:diegesis/cauldron_pip"
+      },
+      "pickable": false,
+      "hidden": true
+    },
+    {
+      "id": "pip_6",
+      "pos": [
+        7.5,
+        16,
+        1
+      ],
+      "visual": {
+        "model": "fruitsdelight:diegesis/cauldron_pip"
+      },
+      "pickable": false,
+      "hidden": true
+    },
+    {
+      "id": "pip_7",
+      "pos": [
+        6.5,
+        16,
+        1
+      ],
+      "visual": {
+        "model": "fruitsdelight:diegesis/cauldron_pip"
+      },
+      "pickable": false,
+      "hidden": true
+    },
+    {
+      "id": "pip_8",
+      "pos": [
+        5.5,
+        16,
+        1
+      ],
+      "visual": {
+        "model": "fruitsdelight:diegesis/cauldron_pip"
+      },
+      "pickable": false,
+      "hidden": true
+    },
+    {
+      "id": "pip_9",
+      "pos": [
+        4.5,
+        16,
+        1
+      ],
+      "visual": {
+        "model": "fruitsdelight:diegesis/cauldron_pip"
+      },
+      "pickable": false,
+      "hidden": true
+    },
+    {
+      "id": "pip_10",
+      "pos": [
+        3.5,
+        16,
+        1
+      ],
+      "visual": {
+        "model": "fruitsdelight:diegesis/cauldron_pip"
+      },
+      "pickable": false,
+      "hidden": true
+    },
+    {
+      "id": "pip_11",
+      "pos": [
+        2.5,
+        16,
+        1
+      ],
+      "visual": {
+        "model": "fruitsdelight:diegesis/cauldron_pip"
+      },
+      "pickable": false,
+      "hidden": true
+    },
+    {
+      "id": "float_0",
+      "pos": [
+        11.6,
+        15.3,
+        8.0
+      ],
+      "rotation": [
+        -90,
+        0,
+        0
+      ],
+      "scale": 0.22,
+      "pickable": false,
+      "hidden": true
+    },
+    {
+      "id": "float_1",
+      "pos": [
+        6.2,
+        15.3,
+        11.12
+      ],
+      "rotation": [
+        -90,
+        47,
+        0
+      ],
+      "scale": 0.22,
+      "pickable": false,
+      "hidden": true
+    },
+    {
+      "id": "float_2",
+      "pos": [
+        6.2,
+        15.3,
+        4.88
+      ],
+      "rotation": [
+        -90,
+        94,
+        0
+      ],
+      "scale": 0.22,
+      "pickable": false,
+      "hidden": true
+    },
+    {
+      "id": "float_3",
+      "pos": [
+        9.8,
+        15.3,
+        11.12
+      ],
+      "rotation": [
+        -90,
+        141,
+        0
+      ],
+      "scale": 0.22,
+      "pickable": false,
+      "hidden": true
+    },
+    {
+      "id": "float_4",
+      "pos": [
+        4.4,
+        15.3,
+        8.0
+      ],
+      "rotation": [
+        -90,
+        188,
+        0
+      ],
+      "scale": 0.22,
+      "pickable": false,
+      "hidden": true
+    },
+    {
+      "id": "float_5",
+      "pos": [
+        9.8,
+        15.3,
+        4.88
+      ],
+      "rotation": [
+        -90,
+        235,
+        0
+      ],
+      "scale": 0.22,
+      "pickable": false,
+      "hidden": true
+    },
+    {
+      "id": "toss_0",
+      "pos": [
+        8,
+        16,
+        8
+      ],
+      "rotation": [
+        -60,
+        0,
+        0
+      ],
+      "scale": 0.3,
+      "pickable": false,
+      "hidden": true
+    },
+    {
+      "id": "toss_1",
+      "pos": [
+        8,
+        16,
+        8
+      ],
+      "rotation": [
+        -60,
+        0,
+        0
+      ],
+      "scale": 0.3,
+      "pickable": false,
+      "hidden": true
+    },
+    {
+      "id": "toss_2",
+      "pos": [
+        8,
+        16,
+        8
+      ],
+      "rotation": [
+        -60,
+        0,
+        0
+      ],
+      "scale": 0.3,
+      "pickable": false,
+      "hidden": true
+    },
+    {
+      "id": "book_open",
+      "pos": [
+        22.36,
+        33.45,
+        -5.7
+      ],
+      "rotation": [
+        -40.6,
+        -0.2,
+        17.7
+      ],
+      "scale": 1.19,
+      "hidden": true,
+      "collider": {
+        "from": [
+          -5.3,
+          -0.4,
+          -3.9
+        ],
+        "to": [
+          5.3,
+          1.4,
+          3.9
+        ]
+      }
+    }
+  ]
+}

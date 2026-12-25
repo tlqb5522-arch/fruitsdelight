@@ -25,6 +25,7 @@ public class FruitsDelightClient implements ClientModInitializer {
 
 	@Override
 	public void onInitializeClient() {
+		FruitsDelight.initDiegesis("dev.xkmc.fruitsdelight.client.diegesis.CauldronStationClient");
 		ItemTintSources.ID_MAPPER.put(FruitsDelight.loc("jam_layer"), JamLayerTint.MAP_CODEC);
 
 		for (FruitType type : FruitType.values()) {

@@ -437,5 +437,20 @@
   "block.fruitsdelight.hanging_kiwi": "Kiwi",
   "item.fruitsdelight.green_fig": "Green Fig",
   "block.fruitsdelight.hanging_fig": "Fig",
-  "tooltip.fruitsdelight.green_fruit": "Cut with a knife while still green"
+  "tooltip.fruitsdelight.green_fruit": "Cut with a knife while still green",
+  "fruitsdelight.cauldron.cold": "The cauldron needs heat below",
+  "fruitsdelight.cauldron.other": "This cannot be made from what is in the cauldron",
+  "fruitsdelight.cauldron.ready": "Ready: serve with a %s",
+  "fruitsdelight.cauldron.missing": "Missing %s × %s",
+  "fruitsdelight.cauldron.container": "You need a %s to serve this",
+  "fruitsdelight.cauldron.tip.water": "Hot water: add a lemon slice, or pick a recipe in the book",
+  "fruitsdelight.cauldron.tip.lemonade": "%s: %s left\nServe with a glass bottle, or add fruit to make jam",
+  "fruitsdelight.cauldron.tip.fruit": "%s: strength %s/%s\nAdd more %s",
+  "fruitsdelight.cauldron.tip.sugar": "%s: strength %s/%s\nStrong enough: add sugar",
+  "fruitsdelight.cauldron.tip.jam": "%s: %s left\nServe with a glass bottle, or add a slimeball to make jello",
+  "fruitsdelight.cauldron.tip.jello": "%s: %s left\nServe with a bowl",
+  "fruitsdelight.cauldron.book.all": "All",
+  "fruitsdelight.cauldron.book.jam": "Jams",
+  "fruitsdelight.cauldron.book.jello": "Jellos",
+  "fruitsdelight.cauldron.book.recent": "Made lately"
 }
