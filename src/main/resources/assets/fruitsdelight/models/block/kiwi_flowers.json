@@ -1,6 +1,12 @@
 {
-  "parent": "minecraft:block/leaves",
+  "parent": "minecraft:block/cube",
   "textures": {
-    "all": "fruitsdelight:block/kiwi_flowers"
+    "particle": "fruitsdelight:block/kiwi_leaves",
+    "down": "fruitsdelight:block/kiwi_flowers",
+    "up": "fruitsdelight:block/kiwi_leaves",
+    "north": "fruitsdelight:block/kiwi_leaves",
+    "south": "fruitsdelight:block/kiwi_leaves",
+    "east": "fruitsdelight:block/kiwi_leaves",
+    "west": "fruitsdelight:block/kiwi_leaves"
   }
 }

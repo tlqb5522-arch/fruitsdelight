@@ -1,41 +1,38 @@
 {
   "type": "minecraft:tree",
   "below_trunk_provider": "minecraft:soil_beneath_tree",
-  "decorators": [],
+  "decorators": [
+    {
+      "type": "minecraft:attached_to_leaves",
+      "block_provider": {
+        "id": "fruitsdelight:hanging_fig",
+        "properties": {
+          "age": "0"
+        }
+      },
+      "directions": [
+        "down"
+      ],
+      "exclusion_radius_xz": 1,
+      "exclusion_radius_y": 0,
+      "probability": 0.14,
+      "required_empty_blocks": 1
+    }
+  ],
   "foliage_placer": {
     "type": "minecraft:blob_foliage_placer",
-    "height": 3,
+    "height": 2,
     "offset": 0,
     "radius": 2
   },
   "foliage_provider": {
-    "type": "minecraft:weighted",
-    "entries": [
-      {
-        "data": {
-          "id": "fruitsdelight:fig_leaves",
-          "properties": {
-            "type": "leaves",
-            "distance": "7",
-            "persistent": "false",
-            "waterlogged": "false"
-          }
-        },
-        "weight": 70
-      },
-      {
-        "data": {
-          "id": "fruitsdelight:fig_leaves",
-          "properties": {
-            "type": "flowers",
-            "distance": "7",
-            "persistent": "false",
-            "waterlogged": "false"
-          }
-        },
-        "weight": 30
-      }
-    ]
+    "id": "fruitsdelight:fig_leaves",
+    "properties": {
+      "type": "leaves",
+      "distance": "7",
+      "persistent": "false",
+      "waterlogged": "false"
+    }
   },
   "ignore_vines": true,
   "minimum_size": {
@@ -47,7 +44,7 @@
   },
   "trunk_placer": {
     "type": "minecraft:straight_trunk_placer",
-    "base_height": 3,
+    "base_height": 4,
     "height_rand_a": 1,
     "height_rand_b": 0
   },
