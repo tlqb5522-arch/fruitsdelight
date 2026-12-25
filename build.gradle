@@ -36,6 +36,17 @@ dependencies {
 
     // JEI (chỉ để biên dịch bảng công thức vạc): chép jar JEI 26.3 vào libs
     compileOnly fileTree(dir: "libs", include: "jei-*.jar")
+
+    // Diegesis (thư viện của Hands-on Delight) cho trạm Vạc: chỉ cần để biên dịch, chép jar vào libs
+    compileOnly fileTree(dir: "libs", include: "*diegesis*.jar")
+    clientCompileOnly fileTree(dir: "libs", include: "*diegesis*.jar")
+}
+
+// Không có jar Diegesis trong libs thì vẫn build được, chỉ thiếu trạm Vạc
+if (fileTree(dir: "libs", include: "*diegesis*.jar").isEmpty()) {
+    sourceSets.main.java.exclude "**/compat/diegesis/**"
+    sourceSets.client.java.exclude "**/client/diegesis/**"
+    logger.lifecycle("Thieu jar Diegesis trong libs: bo qua tram Vac")
 }
 
 processResources {

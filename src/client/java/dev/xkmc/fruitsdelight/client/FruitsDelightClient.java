@@ -25,6 +25,7 @@ public class FruitsDelightClient implements ClientModInitializer {
 
 	@Override
 	public void onInitializeClient() {
+		FruitsDelight.initDiegesis("dev.xkmc.fruitsdelight.client.diegesis.CauldronStationClient");
 		net.minecraft.core.Registry.register(net.minecraft.client.core.registries.BuiltInClientRegistries.ITEM_TINT_SOURCE_TYPE, FruitsDelight.loc("jam_layer"), JamLayerTint.MAP_CODEC);
 
 		for (FruitType type : FruitType.values()) {

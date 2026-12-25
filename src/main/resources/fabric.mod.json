@@ -27,5 +27,8 @@
   "recommends": {
     "culturaldelights": "*",
     "muffins_thaidelight": "*"
+  },
+  "suggests": {
+    "diegesis": "*"
   }
 }

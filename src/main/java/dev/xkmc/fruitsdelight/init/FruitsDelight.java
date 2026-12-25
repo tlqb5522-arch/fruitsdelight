@@ -84,6 +84,7 @@ public class FruitsDelight implements ModInitializer {
 		FDMiscs.register();
 		dev.xkmc.fruitsdelight.init.food.FDCauldrons.register();
 		dev.xkmc.fruitsdelight.init.food.FDCauldrons.init();
+		initDiegesis("dev.xkmc.fruitsdelight.compat.diegesis.CauldronStation");
 
 		Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, TAB, FabricCreativeModeTab.builder()
 				.title(Component.translatable("itemGroup.fruitsdelight.fruits_delight"))
@@ -124,6 +125,16 @@ public class FruitsDelight implements ModInitializer {
 				proj.addTag(FDEffects.LEAF_PIERCING_TAG);
 			}
 		});
+	}
+
+	/** Gọi init() của lớp nối với Diegesis; không cài Diegesis, hoặc bản build không kèm phần đó, thì vạc dùng kiểu bấm chuột thường. */
+	public static void initDiegesis(String className) {
+		if (!net.fabricmc.loader.api.FabricLoader.getInstance().isModLoaded("diegesis")) return;
+		try {
+			Class.forName(className).getMethod("init").invoke(null);
+		} catch (ReflectiveOperationException | LinkageError e) {
+			LOGGER.warn("Không nối được trạm Vạc với Diegesis", e);
+		}
 	}
 
 	public static ItemStack stack(Item item) {

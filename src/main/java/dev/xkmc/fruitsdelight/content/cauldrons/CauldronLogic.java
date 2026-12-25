@@ -71,6 +71,19 @@ public final class CauldronLogic {
 		return null;
 	}
 
+	/** Thứ có thể cho vào vạc ở một bước nào đó (chưa xét trạng thái vạc). */
+	public static boolean isIngredient(ItemStack stack) {
+		Item item = stack.getItem();
+		return item == FDFood.LEMON_SLICE.item || item == Items.SUGAR || item == Items.SLIME_BALL || item == Items.GLASS_BOTTLE
+				|| item == Items.BOWL || jamOf(item) != null || fruitOf(stack) != null;
+	}
+
+	/** Đổi vạc sang trạng thái sau một bước và phát tiếng (đồ trả ra thì người gọi lo). */
+	public static void apply(Level level, BlockPos pos, Step step) {
+		level.setBlockAndUpdate(pos, step.next());
+		level.playSound(null, pos, step.sound(), SoundSource.BLOCKS, 1.0F, 1.0F);
+	}
+
 	private static Step add(BlockState next) {
 		return new Step(next, ItemStack.EMPTY, SoundEvents.GENERIC_SPLASH);
 	}
@@ -129,7 +142,8 @@ public final class CauldronLogic {
 		return null;
 	}
 
-	private static int step(FruitType type) {
+	/** Quả này tăng độ đậm mấy nấc. */
+	static int step(FruitType type) {
 		return Math.max(1, 4 / type.jamCost);
 	}
 
@@ -147,8 +161,7 @@ public final class CauldronLogic {
 			if (!player.getAbilities().instabuild) stack.shrink(1);
 			give(level, pos, player, step.output());
 			give(level, pos, player, remain);
-			level.setBlockAndUpdate(pos, step.next());
-			level.playSound(null, pos, step.sound(), SoundSource.BLOCKS, 1.0F, 1.0F);
+			apply(level, pos, step);
 		}
 		return InteractionResult.SUCCESS;
 	}
@@ -161,8 +174,7 @@ public final class CauldronLogic {
 		stack.shrink(1);
 		if (!step.output().isEmpty()) Block.popResource(level, pos.above(), step.output());
 		if (!remain.isEmpty()) Block.popResource(level, pos.above(), remain);
-		level.setBlockAndUpdate(pos, step.next());
-		level.playSound(null, pos, step.sound(), SoundSource.BLOCKS, 1.0F, 1.0F);
+		apply(level, pos, step);
 		return true;
 	}
 

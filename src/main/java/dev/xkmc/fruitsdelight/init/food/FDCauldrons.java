@@ -39,6 +39,23 @@ public final class FDCauldrons {
 		return JELLO[type.ordinal()];
 	}
 
+	/** Mọi vạc của Fruits Delight. */
+	public static java.util.List<net.minecraft.world.level.block.Block> all() {
+		java.util.List<net.minecraft.world.level.block.Block> list = new java.util.ArrayList<>();
+		list.add(LEMONADE);
+		list.addAll(java.util.List.of(FRUIT));
+		list.addAll(java.util.List.of(JAM));
+		list.addAll(java.util.List.of(JELLO));
+		return list;
+	}
+
+	/** Trạm Vạc (có cài Diegesis) có mở với lần bấm này không; mở thì phần bấm nhanh bên dưới nhường. */
+	public interface StationOpens {
+		boolean test(net.minecraft.world.entity.player.Player player, BlockPos pos, BlockState state);
+	}
+
+	public static StationOpens stationOpens = (player, pos, state) -> false;
+
 	private static BlockBehaviour.Properties props() {
 		return BlockBehaviour.Properties.ofFullCopy(Blocks.WATER_CAULDRON);
 	}
@@ -83,7 +100,7 @@ public final class FDCauldrons {
 		UseBlockCallback.EVENT.register((player, level, hand, hit) -> {
 			BlockPos pos = hit.getBlockPos();
 			BlockState state = level.getBlockState(pos);
-			if (!state.is(Blocks.WATER_CAULDRON) || player.isSpectator()) return InteractionResult.PASS;
+			if (!state.is(Blocks.WATER_CAULDRON) || player.isSpectator() || stationOpens.test(player, pos, state)) return InteractionResult.PASS;
 			InteractionResult result = CauldronLogic.useByPlayer(state, level, pos, player, player.getItemInHand(hand));
 			return result != null ? result : InteractionResult.PASS;
 		});
