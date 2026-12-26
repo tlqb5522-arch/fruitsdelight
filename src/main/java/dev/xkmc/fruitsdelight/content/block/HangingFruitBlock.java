@@ -3,6 +3,8 @@ package dev.xkmc.fruitsdelight.content.block;
 import dev.xkmc.fruitsdelight.util.FDConfig;
 import java.util.function.Supplier;
 import net.minecraft.core.BlockPos;
+import net.minecraft.network.chat.Component;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -99,7 +101,14 @@ public class HangingFruitBlock extends Block implements BonemealableBlock {
 		level.destroyBlock(pos, false);
 		Item rotten = BuiltInRegistries.ITEM.getOptional(ROTTEN_FRUIT).orElse(null);
 		for (int i = this.count(random); i > 0; i--) {
-			Block.popResource(level, pos, new ItemStack(rotten != null && random.nextFloat() < ROT_CHANCE ? rotten : this.fruit.get()));
+			ItemStack drop = new ItemStack(this.fruit.get());
+			if (rotten != null && random.nextFloat() < ROT_CHANCE) {
+				// Tên kèm loại quả ("Đào hỏng"); khóa dịch nằm trong Garden Delight.
+				Component name = Component.translatable("item.gardendelight.rotten_fruit.of", drop.getItemName());
+				drop = new ItemStack(rotten);
+				drop.set(DataComponents.ITEM_NAME, name);
+			}
+			Block.popResource(level, pos, drop);
 		}
 	}
 
