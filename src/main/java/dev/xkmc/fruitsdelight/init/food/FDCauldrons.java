@@ -1,5 +1,6 @@
 package dev.xkmc.fruitsdelight.init.food;
 
+import dev.xkmc.fruitsdelight.content.cauldrons.CauldronDispenseBehavior;
 import dev.xkmc.fruitsdelight.content.cauldrons.CauldronLogic;
 import dev.xkmc.fruitsdelight.content.cauldrons.FDCauldronBlock;
 import dev.xkmc.fruitsdelight.content.cauldrons.FruitCauldronBlock;
@@ -7,15 +8,27 @@ import dev.xkmc.fruitsdelight.content.cauldrons.JamCauldronBlock;
 import dev.xkmc.fruitsdelight.content.cauldrons.LemonadeCauldronBlock;
 import dev.xkmc.fruitsdelight.init.FDReg;
 import net.fabricmc.fabric.api.event.player.UseBlockCallback;
+import net.fabricmc.fabric.api.item.v1.DefaultItemComponentEvents;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Registry;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.dispenser.DispenseBehavior;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 
+import java.util.HashSet;
+import java.util.List;
 import java.util.Locale;
+import java.util.Set;
 
 /** Vạc nước chanh / nước quả / mứt / thạch (khối không có vật phẩm riêng, phá ra Vạc). */
 public final class FDCauldrons {
@@ -104,6 +117,14 @@ public final class FDCauldrons {
 			InteractionResult result = CauldronLogic.useByPlayer(state, level, pos, player, player.getItemInHand(hand));
 			return result != null ? result : InteractionResult.PASS;
 		});
-		// 26.4: hành vi Máy phân phát chuyển sang dữ liệu (DataComponents.DISPENSE_BEHAVIOR), chưa làm lại; thả đồ vào vạc vẫn được.
+		// Máy phân phát: danh sách hành vi nằm ở data/fruitsdelight/dispense_behavior/fill_cauldron.json.
+		Identifier id = Identifier.fromNamespaceAndPath("fruitsdelight", "fill_cauldron");
+		Registry.register(BuiltInRegistries.DISPENSE_BEHAVIOR_TYPE, id, CauldronDispenseBehavior.CODEC);
+		ResourceKey<List<DispenseBehavior>> key = ResourceKey.create(Registries.DISPENSE_BEHAVIOR, id);
+		Set<Item> items = new HashSet<>();
+		items.add(FDFood.LEMON_SLICE.item);
+		for (FruitType type : FruitType.values()) items.add(type.getJam());
+		DefaultItemComponentEvents.MODIFY.register(context -> context.modify(items,
+				(builder, lookup, item) -> builder.set(DataComponents.DISPENSE_BEHAVIOR, lookup.getOrThrow(key))));
 	}
 }
